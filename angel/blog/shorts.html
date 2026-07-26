@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kalu Shorts | KALU CALLCENTER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../stilos.css">
+    <link rel="stylesheet" href="css/stilosb.css">
+</head>
+<body>
+
+<header>
+    <div class="contenedor">
+        <div class="menu">
+            <div class="titulo" onclick="window.location.href='../index.html'">
+                <p>
+                    <i class="fas fa-headset"></i> TELEOPERADORES <span class="gold-txt">DE ORO</span>
+                </p>
+            </div>
+            <button class="menu-toggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul class="ul">
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="../index.html#conocenos">Conócenos</a></li>      
+                    <li><a href="../index.html#servicios">Servicios</a></li>      
+                    <li><a href="../index.html#testimonios">Testimonios</a></li>
+                    <li><a href="../index.html#productos">Productos</a></li>         
+                    <li><a href="../index.html#faq">FAQ</a></li>
+                    <li><a href="../index.html#contacto">Contáctanos</a></li> 
+                    <li class="blog-grupo"><a href="indexB.html" class="blog-link">Blog</a><a href="shorts.html" class="shorts-badge-label shorts-badge-active"><i class="fas fa-film"></i> Shorts</a></li>   
+                    <li class="cta-trabajo"><a href="../postula.html">Trabaja con Nosotros</a></li>
+                    <li class="menu-controls-row">
+                        <button id="theme-toggle" aria-label="Cambiar tema" class="theme-toggle-btn">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button id="layout-toggle" aria-label="Cambiar diseño de menú" class="layout-toggle-btn" title="Forzar menú hamburguesa">
+                            <i class="fas fa-toggle-off"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<section class="shorts-section" id="seccion-shorts" style="min-height: 75vh;">
+    <div class="contenedor">
+        <h3 class="seccion-titulo-shorts">🎬 Kalu Shorts</h3>
+        <p class="shorts-subtitulo">
+            Explora tips rápidos de ventas, el ambiente en las oficinas y el día a día de nuestro equipo de oro.
+        </p>
+
+        <div class="shorts-reel" id="shortsGrid">
+            <!-- Se cargarán dinámicamente -->
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 KALU CALLCENTER - Ventas Españolas | Calidad y compromiso en cada interacción</p>
+    <p style="margin-top: 10px; font-size: 0.8rem;"> 
+        <i class="fas fa-globe"></i> Especialistas en el mercado hispanohablante | 
+        <a href="admin.html" style="color: inherit; opacity: 0.6; text-decoration: none;"><i class="fas fa-lock"></i> Acceso Admin</a>
+    </p>
+</footer>
+
+<div class="redes-flotantes">
+    <a href="https://wa.me/51917539983" target="_blank" class="rs-wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://facebook.com" target="_blank" class="rs-fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank" class="rs-ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://tiktok.com" target="_blank" class="rs-tk" title="TikTok"><i class="fab fa-tiktok"></i></a>
+</div>
+
+<!-- ==============================================
+     MODAL REPRODUCTOR SHORTS A PANTALLA COMPLETA
+     ============================================== -->
+<div class="shorts-modal" id="shortsPlayerModal">
+    <div class="shorts-modal-bg" id="playerModalBg"></div>
+    <div class="shorts-modal-container">
+        <button class="btn-cerrar-modal" id="btnCerrarPlayer" title="Cerrar reproductor">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="shorts-player-wrapper">
+            <button class="btn-nav-short prev" id="btnPrevShort" title="Anterior">
+                <i class="fas fa-chevron-up"></i>
+            </button>
+            
+            <div class="shorts-video-box" id="playerVideoBox">
+                <!-- Para videos locales (.mp4) -->
+                <video id="shortsVideoPlayer" loop playsinline></video>
+                
+                <!-- Para videos de TikTok (Iframe) -->
+                <div id="shortsTiktokContainer" class="shorts-tiktok-container" style="display: none;">
+                    <iframe id="shortsTiktokPlayer" src="" allow="autoplay" allowfullscreen></iframe>
+                </div>
+
+                <div class="shorts-video-overlay">
+                    <div class="shorts-video-info">
+                        <h4 id="playerShortTitle">Título del Video</h4>
+                        <p id="playerShortAuthor"><i class="fas fa-user"></i> Autor</p>
+                    </div>
+                </div>
+                
+                <!-- Indicador de Play/Pause -->
+                <div class="play-pause-indicator" id="playPauseIndicator">
+                    <i class="fas fa-play"></i>
+                </div>
+            </div>
+            
+            <button class="btn-nav-short next" id="btnNextShort" title="Siguiente">
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+        
+        <!-- Botones de acciones laterales -->
+        <div class="shorts-modal-actions">
+            <button class="action-btn" id="btnLikePlayer" title="Me gusta">
+                <i class="fas fa-heart"></i>
+                <span id="playerLikeCount">0</span>
+            </button>
+            <button class="action-btn" id="btnSharePlayer" title="Compartir enlace">
+                <i class="fas fa-share"></i>
+                <span>Compartir</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ============================================================================
+// BASE DE DATOS INDEXEDDB PARA ALMACENAMIENTO DE VIDEOS LOCALES
+// ============================================================================
+const DB_NAME = 'kalu_shorts_db';
+const DB_VERSION = 1;
+const STORE_NAME = 'local_videos';
+
+function openDB() {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+            }
+        };
+        request.onsuccess = (e) => resolve(e.target.result);
+        request.onerror = (e) => reject(e.target.error);
+    });
+}
+
+async function getLocalVideos() {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction([STORE_NAME], 'readonly');
+        const store = transaction.objectStore(STORE_NAME);
+        const request = store.getAll();
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+// ============================================================================
+// LOGICA PRINCIPAL DE APLICACIÓN SHORTS
+// ============================================================================
+let allShorts = []; // Lista unificada de shorts
+let currentShortIndex = -1;
+
+const localStorageTiktokAccountKey = 'kalu_tiktok_account';
+const localStorageTiktokManualKey = 'kalu_tiktok_manual_videos';
+const localStorageLikedShortsKey = 'kalu_liked_shorts';
+
+// Obtener nombre de cuenta de TikTok guardado
+function getTikTokAccount() {
+    return localStorage.getItem(localStorageTiktokAccountKey) || '';
+}
+
+// Obtener videos manuales de TikTok guardados
+function getTikTokManualVideos() {
+    try {
+        return JSON.parse(localStorage.getItem(localStorageTiktokManualKey) || '[]');
+    } catch (e) {
+        return [];
+    }
+}
+
+// Extraer ID de video de TikTok
+function extractTikTokId(url) {
+    try {
+        const match = url.match(/\/video\/(\d+)/);
+        if (match) return match[1];
+        const matchV = url.match(/\/v\/(\d+)/);
+        if (matchV) return matchV[1];
+    } catch (e) {}
+    return null;
+}
+
+// Cargar todos los videos combinados
+// Cargar todos los videos combinados
+async function loadAllVideos() {
+    allShorts = [];
+    let serverMode = false;
+    let tiktokAccount = '';
+    let manualTiktokUrls = [];
+
+    try {
+        const configRes = await fetch('/api/shorts/config');
+        if (configRes.ok) {
+            serverMode = true;
+            const config = await configRes.json();
+            tiktokAccount = config.tiktokAccount;
+            manualTiktokUrls = config.tiktokManualVideos;
+
+            const localRes = await fetch('/api/shorts/local');
+            if (localRes.ok) {
+                const serverLocals = await localRes.json();
+                serverLocals.forEach(vid => {
+                    allShorts.push({
+                        id: `server-local-${vid.id}`,
+                        dbId: vid.id,
+                        type: 'local',
+                        title: vid.title,
+                        author: vid.author,
+                        url: vid.url,
+                        likes: Math.floor(Math.random() * 50) + 12,
+                        liked: isShortLiked(`server-local-${vid.id}`)
+                    });
+                });
+            }
+        } else {
+            throw new Error();
+        }
+    } catch(e) {
+        console.log("Servidor backend no disponible. Usando base de datos local del navegador.");
+        serverMode = false;
+    }
+
+    if (!serverMode) {
+        // Fallback local: IndexedDB
+        try {
+            const localList = await getLocalVideos();
+            localList.forEach(vid => {
+                const blobUrl = URL.createObjectURL(vid.videoBlob);
+                allShorts.push({
+                    id: `local-${vid.id}`,
+                    dbId: vid.id,
+                    type: 'local',
+                    title: vid.title,
+                    author: vid.author,
+                    url: blobUrl,
+                    likes: Math.floor(Math.random() * 50) + 12,
+                    liked: isShortLiked(`local-${vid.id}`)
+                });
+            });
+        } catch(e) {
+            console.error("Error al cargar videos de IndexedDB:", e);
+        }
+        tiktokAccount = getTikTokAccount();
+        manualTiktokUrls = getTikTokManualVideos();
+    }
+
+    // 2. Cargar videos manuales de TikTok
+    manualTiktokUrls.forEach((videoItem, i) => {
+        const url = typeof videoItem === 'object' ? videoItem.url : videoItem;
+        const title = typeof videoItem === 'object' ? videoItem.title : `TikTok Video #${i + 1}`;
+        const videoId = extractTikTokId(url);
+        if (videoId) {
+            allShorts.push({
+                id: `tiktok-manual-${i}`,
+                type: 'tiktok',
+                videoId: videoId,
+                title: title,
+                author: tiktokAccount || 'TikTok Team',
+                url: url,
+                likes: Math.floor(Math.random() * 200) + 150,
+                liked: isShortLiked(`tiktok-manual-${i}`)
+            });
+        }
+    });
+
+    // 3. Cargar videos desde cuenta de TikTok vía backend scraper
+    const tiktokUser = tiktokAccount.replace(/^@/, '').trim();
+    if (tiktokUser) {
+        try {
+            const res = await fetch(`/api/tiktok/user/${encodeURIComponent(tiktokUser)}`);
+            if (res.ok) {
+                const data = await res.json();
+                if (data.videos && Array.isArray(data.videos)) {
+                    data.videos.forEach((url, i) => {
+                        const videoId = extractTikTokId(url);
+                        // Evitar duplicados
+                        if (videoId && !allShorts.some(s => s.videoId === videoId)) {
+                            allShorts.push({
+                                id: `tiktok-auto-${i}`,
+                                type: 'tiktok',
+                                videoId: videoId,
+                                title: `TikTok de @${tiktokUser}`,
+                                author: `@${tiktokUser}`,
+                                url: url,
+                                likes: Math.floor(Math.random() * 600) + 400,
+                                liked: isShortLiked(`tiktok-auto-${i}`)
+                            });
+                        }
+                    });
+                }
+            }
+        } catch (e) {
+            console.warn("Backend API para TikTok no respondiente. Usando fallbacks.");
+        }
+    }
+
+    // Ordenar por más recientes (locales primero)
+    allShorts.reverse();
+    renderShortsGrid();
+}
+
+// Renderizar la cuadrícula de videos
+function renderShortsGrid() {
+    const grid = document.getElementById('shortsGrid');
+    grid.innerHTML = '';
+
+    if (allShorts.length === 0) {
+        grid.innerHTML = `
+            <div class="empty-shorts">
+                <i class="fas fa-video-slash"></i>
+                <p>No hay videos publicados todavía.</p>
+                <small>Los videos se gestionan desde el Panel de Administración de la empresa.</small>
+            </div>
+        `;
+        return;
+    }
+
+    allShorts.forEach((video, index) => {
+        const card = document.createElement('div');
+        card.className = 'short-card';
+        card.addEventListener('click', () => openShortsPlayer(index));
+
+        if (video.type === 'local') {
+            card.innerHTML = `
+                <video src="${video.url}" muted playsinline></video>
+                <div class="short-like-badge">
+                    <i class="fas fa-heart"></i> ${video.likes}
+                </div>
+                <div class="short-play-btn"><i class="fas fa-play"></i></div>
+                <div class="short-overlay">
+                    <h4 class="short-title">${video.title}</h4>
+                    <span class="short-author"><i class="fas fa-user"></i> ${video.author}</span>
+                </div>
+            `;
+            // Hover para reproducir preview rápido
+            const vidElement = card.querySelector('video');
+            card.addEventListener('mouseenter', () => { vidElement.play().catch(() => {}); });
+            card.addEventListener('mouseleave', () => { vidElement.pause(); vidElement.currentTime = 0; });
+        } else {
+            // Placeholder estilizado para videos de TikTok
+            card.innerHTML = `
+                <div class="tiktok-card-placeholder">
+                    <i class="fab fa-tiktok"></i>
+                    <span>Tiktok</span>
+                </div>
+                <div class="short-like-badge">
+                    <i class="fas fa-heart"></i> ${video.likes}
+                </div>
+                <div class="short-play-btn"><i class="fas fa-play"></i></div>
+                <div class="short-overlay">
+                    <h4 class="short-title">${video.title}</h4>
+                    <span class="short-author"><i class="fab fa-tiktok"></i> ${video.author}</span>
+                </div>
+            `;
+        }
+
+        grid.appendChild(card);
+    });
+}
+
+// Likes logic (guardar en localStorage)
+function isShortLiked(id) {
+    try {
+        const liked = JSON.parse(localStorage.getItem(localStorageLikedShortsKey) || '[]');
+        return liked.includes(id);
+    } catch (e) {
+        return false;
+    }
+}
+
+function toggleLikeShort(id) {
+    try {
+        let liked = JSON.parse(localStorage.getItem(localStorageLikedShortsKey) || '[]');
+        const idx = liked.indexOf(id);
+        let status = false;
+        
+        if (idx === -1) {
+            liked.push(id);
+            status = true;
+        } else {
+            liked.splice(idx, 1);
+            status = false;
+        }
+        localStorage.setItem(localStorageLikedShortsKey, JSON.stringify(liked));
+        return status;
+    } catch (e) {
+        return false;
+    }
+}
+
+// ============================================================================
+// VISOR DE SHORTS (MODAL)
+// ============================================================================
+const playerModal = document.getElementById('shortsPlayerModal');
+const videoPlayer = document.getElementById('shortsVideoPlayer');
+const tiktokContainer = document.getElementById('shortsTiktokContainer');
+const tiktokPlayer = document.getElementById('shortsTiktokPlayer');
+const likeBtn = document.getElementById('btnLikePlayer');
+const likeCountSpan = document.getElementById('playerLikeCount');
+const playPauseIndicator = document.getElementById('playPauseIndicator');
+
+function openShortsPlayer(index) {
+    if (index < 0 || index >= allShorts.length) return;
+    currentShortIndex = index;
+    playerModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    
+    // Cambiar URL hash para compartir enlace directo
+    window.location.hash = `#video-${index}`;
+    
+    loadVideoInPlayer(allShorts[index]);
+}
+
+function closeShortsPlayer() {
+    playerModal.classList.remove('active');
+    document.body.style.overflow = '';
+    videoPlayer.pause();
+    videoPlayer.src = '';
+    tiktokPlayer.src = '';
+    tiktokContainer.style.display = 'none';
+    videoPlayer.style.display = 'block';
+    
+    // Limpiar hash
+    history.replaceState("", document.title, window.location.pathname + window.location.search);
+}
+
+function loadVideoInPlayer(video) {
+    document.getElementById('playerShortTitle').textContent = video.title;
+    document.getElementById('playerShortAuthor').innerHTML = video.type === 'local' 
+        ? `<i class="fas fa-user"></i> ${video.author}`
+        : `<i class="fab fa-tiktok"></i> ${video.author}`;
+    
+    likeCountSpan.textContent = video.likes;
+    if (video.liked) {
+        likeBtn.classList.add('liked');
+    } else {
+        likeBtn.classList.remove('liked');
+    }
+
+    if (video.type === 'local') {
+        tiktokContainer.style.display = 'none';
+        videoPlayer.style.display = 'block';
+        tiktokPlayer.src = '';
+        
+        videoPlayer.src = video.url;
+        videoPlayer.play().catch(e => console.log("Autoplay bloqueado por el navegador, requiere interacción del usuario."));
+    } else {
+        videoPlayer.style.display = 'none';
+        videoPlayer.pause();
+        videoPlayer.src = '';
+        
+        tiktokContainer.style.display = 'block';
+        tiktokPlayer.src = `https://www.tiktok.com/embed/v2/${video.videoId}?autoplay=1`;
+    }
+}
+
+function playNextShort() {
+    if (currentShortIndex + 1 < allShorts.length) {
+        openShortsPlayer(currentShortIndex + 1);
+    }
+}
+
+function playPrevShort() {
+    if (currentShortIndex - 1 >= 0) {
+        openShortsPlayer(currentShortIndex - 1);
+    }
+}
+
+// Play / Pause al hacer click en pantalla (para videos locales)
+function togglePlayPause() {
+    if (allShorts[currentShortIndex]?.type !== 'local') return;
+    
+    if (videoPlayer.paused) {
+        videoPlayer.play();
+        showPlayPauseIndicator('fa-play', false);
+    } else {
+        videoPlayer.pause();
+        showPlayPauseIndicator('fa-pause', true);
+    }
+}
+
+function showPlayPauseIndicator(iconClass, showOnly) {
+    const icon = playPauseIndicator.querySelector('i');
+    icon.className = `fas ${iconClass}`;
+    playPauseIndicator.classList.add('show');
+    
+    if (!showOnly) {
+        setTimeout(() => {
+            playPauseIndicator.classList.remove('show');
+        }, 600);
+    } else {
+        setTimeout(() => {
+            if (!videoPlayer.paused) playPauseIndicator.classList.remove('show');
+        }, 800);
+    }
+}
+
+// Doble click para dar Like
+function handleDoubleTapLike(e) {
+    const id = allShorts[currentShortIndex].id;
+    const isNowLiked = toggleLikeShort(id);
+    allShorts[currentShortIndex].liked = isNowLiked;
+    
+    if (isNowLiked) {
+        allShorts[currentShortIndex].likes += 1;
+        likeBtn.classList.add('liked');
+    } else {
+        allShorts[currentShortIndex].likes -= 1;
+        likeBtn.classList.remove('liked');
+    }
+    likeCountSpan.textContent = allShorts[currentShortIndex].likes;
+    
+    const box = document.getElementById('playerVideoBox');
+    const rect = box.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const heart = document.createElement('span');
+    heart.className = 'floating-heart';
+    heart.style.left = `${x}px`;
+    heart.style.top = `${y}px`;
+    heart.innerHTML = '<i class="fas fa-heart"></i>';
+    box.appendChild(heart);
+    
+    setTimeout(() => {
+        heart.remove();
+    }, 800);
+    
+    renderShortsGrid();
+}
+
+// Eventos del reproductor
+videoPlayer.addEventListener('click', togglePlayPause);
+videoPlayer.addEventListener('dblclick', handleDoubleTapLike);
+tiktokContainer.addEventListener('dblclick', handleDoubleTapLike);
+
+document.getElementById('btnPrevShort').addEventListener('click', playPrevShort);
+document.getElementById('btnNextShort').addEventListener('click', playNextShort);
+document.getElementById('btnCerrarPlayer').addEventListener('click', closeShortsPlayer);
+document.getElementById('playerModalBg').addEventListener('click', closeShortsPlayer);
+
+// Like Button en reproductor
+likeBtn.addEventListener('click', () => {
+    if (currentShortIndex === -1) return;
+    const item = allShorts[currentShortIndex];
+    const isNowLiked = toggleLikeShort(item.id);
+    item.liked = isNowLiked;
+    if (isNowLiked) {
+        item.likes += 1;
+        likeBtn.classList.add('liked');
+    } else {
+        item.likes -= 1;
+        likeBtn.classList.remove('liked');
+    }
+    likeCountSpan.textContent = item.likes;
+    renderShortsGrid();
+});
+
+// Compartir Button
+document.getElementById('btnSharePlayer').addEventListener('click', () => {
+    if (currentShortIndex === -1) return;
+    const shareUrl = `${window.location.origin}${window.location.pathname}#video-${currentShortIndex}`;
+    navigator.clipboard.writeText(shareUrl).then(() => {
+        alert("¡Enlace directo al short copiado al portapapeles!");
+    }).catch(err => {
+        alert("Enlace: " + shareUrl);
+    });
+});
+
+// ============================================================================
+// SOPORTE DE GESTOS VERTICALES (SWIPE Y DRAG)
+// ============================================================================
+let touchStartY = 0;
+let touchEndY = 0;
+let isDragging = false;
+let dragStartY = 0;
+
+const playerBox = document.getElementById('playerVideoBox');
+
+playerBox.addEventListener('touchstart', (e) => {
+    touchStartY = e.changedTouches[0].screenY;
+}, { passive: true });
+
+playerBox.addEventListener('touchend', (e) => {
+    touchEndY = e.changedTouches[0].screenY;
+    handleSwipeGesture();
+}, { passive: true });
+
+function handleSwipeGesture() {
+    const swipeDistance = touchEndY - touchStartY;
+    const threshold = 55;
+    if (swipeDistance < -threshold) {
+        playNextShort();
+    } else if (swipeDistance > threshold) {
+        playPrevShort();
+    }
+}
+
+playerBox.addEventListener('mousedown', (e) => {
+    if (e.detail > 1) return;
+    isDragging = true;
+    dragStartY = e.screenY;
+});
+
+playerBox.addEventListener('mouseup', (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    const dragDistance = e.screenY - dragStartY;
+    const threshold = 55;
+    if (dragDistance < -threshold) {
+        playNextShort();
+    } else if (dragDistance > threshold) {
+        playPrevShort();
+    }
+});
+
+playerBox.addEventListener('mouseleave', () => {
+    isDragging = false;
+});
+
+// ============================================================================
+// INICIALIZACIÓN
+// ============================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuList = document.querySelector('.ul');
+    if (menuToggle && menuList) {
+        menuToggle.addEventListener('click', e => {
+            e.stopPropagation();
+            menuToggle.classList.toggle('active');
+            menuList.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en cualquier enlace
+        menuList.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                menuToggle.classList.remove('active');
+                menuList.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', e => {
+            if (!menuList.contains(e.target) && !menuToggle.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                menuList.classList.remove('active');
+            }
+        });
+    }
+
+    // Modo Oscuro
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = themeToggleBtn.querySelector('i');
+    
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+        document.body.classList.add('dark-mode');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    } else {
+        document.body.classList.remove('dark-mode');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+    }
+    themeToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.body.classList.toggle('dark-mode');
+        
+        if (document.body.classList.contains('dark-mode')) {
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+
+    // =============================================
+    // ALTERNAR DISEÑO DE MENÚ (Forzar Hamburguesa)
+    // =============================================
+    const layoutToggleBtn = document.getElementById('layout-toggle');
+    const menuContainer = document.querySelector('.menu');
+    const layoutIcon = layoutToggleBtn?.querySelector('i');
+    
+    // Cargar preferencia inicial de diseño
+    const savedLayout = localStorage.getItem('forced-menu-layout');
+    if (savedLayout === 'hamburger') {
+        menuContainer.classList.add('force-hamburger');
+        if (layoutIcon) {
+            layoutIcon.className = 'fas fa-toggle-on';
+            layoutIcon.style.color = '#f5c542';
+        }
+    }
+    
+    if (layoutToggleBtn) {
+        layoutToggleBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            menuContainer.classList.toggle('force-hamburger');
+            
+            if (menuContainer.classList.contains('force-hamburger')) {
+                if (layoutIcon) {
+                    layoutIcon.className = 'fas fa-toggle-on';
+                    layoutIcon.style.color = '#f5c542';
+                }
+                localStorage.setItem('forced-menu-layout', 'hamburger');
+            } else {
+                if (layoutIcon) {
+                    layoutIcon.className = 'fas fa-toggle-off';
+                    layoutIcon.style.color = '';
+                }
+                localStorage.setItem('forced-menu-layout', 'standard');
+                
+                // Si expandimos el menú, nos aseguramos de quitar el estado activo del menú móvil
+                if (menuToggle && menuList) {
+                    menuToggle.classList.remove('active');
+                    menuList.classList.remove('active');
+                }
+            }
+        });
+    }
+
+    loadAllVideos();
+
+    // Hash video redirection
+    setTimeout(() => {
+        const hash = window.location.hash;
+        if (hash && hash.startsWith('#video-')) {
+            const index = parseInt(hash.replace('#video-', ''));
+            if (!isNaN(index) && index >= 0 && index < allShorts.length) {
+                openShortsPlayer(index);
+            }
+        }
+    }, 400);
+});
+</script>
+
+</body>
+</html>

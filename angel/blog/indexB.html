@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Blog | KALU CALLCENTER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../stilos.css">
+    <link rel="stylesheet" href="css/stilosb.css">
+</head>
+<body>
+
+<!-- ==============================================
+     HEADER DEL BLOG
+     ============================================== -->
+<header class="header-blog">
+    <div class="contenedor">
+        <div class="menu">
+            <div class="titulo" onclick="window.location.href='../index.html'">
+                <p>
+                    <i class="fas fa-headset"></i> TELEOPERADORES <span class="gold-txt">DE ORO</span>
+                </p>
+            </div>
+            <button class="menu-toggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul class="ul">
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="../index.html#conocenos">Conócenos</a></li>      
+                    <li><a href="../index.html#servicios">Servicios</a></li>      
+                    <li><a href="../index.html#testimonios">Testimonios</a></li>
+                    <li><a href="../index.html#productos">Productos</a></li>         
+                    <li><a href="../index.html#faq">FAQ</a></li>
+                    <li><a href="../index.html#contacto">Contáctanos</a></li> 
+                    <li class="blog-grupo active"><a href="indexB.html" class="blog-link">Blog</a><a href="shorts.html" class="shorts-badge-label"><i class="fas fa-film"></i> Shorts</a></li>   
+                    <li class="cta-trabajo"><a href="../postula.html">Trabaja con Nosotros</a></li>
+                    <li class="menu-controls-row">
+                        <button id="theme-toggle" aria-label="Cambiar tema" class="theme-toggle-btn">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button id="layout-toggle" aria-label="Cambiar diseño de menú" class="layout-toggle-btn" title="Forzar menú hamburguesa">
+                            <i class="fas fa-toggle-off"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- ==============================================
+     SECCIÓN PRINCIPAL DEL BLOG
+     ============================================== -->
+<div class="pagina" id="pagina-blog">
+    <section class="blog-section">
+        <div class="contenedor">
+            <h3>📝 Nuestro Blog</h3>
+            <p style="text-align:center; max-width:600px; margin: -30px auto 40px; color:#6b7a8f; font-size:1.1rem;">
+                Ideas, tendencias y consejos para impulsar tu negocio
+            </p>
+
+            <button class="btn-volver" onclick="window.location.href='../index.html'">
+                <i class="fas fa-arrow-left"></i> Volver al inicio
+            </button>
+
+            <div class="blog-grid">
+
+                <div class="articulos" id="articulosContainer">
+                    <!-- Los artículos se cargarán dinámicamente con JavaScript -->
+                </div>
+
+                <aside class="sidebar">
+                    <div class="sidebar-card">
+                        <h3>Buscar</h3>
+                        <div class="buscador">
+                            <input id="buscadorInput" type="text" placeholder="Buscar artículos..." />
+                            <button id="btnBuscar" type="button"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Categorías</h3>
+                        <ul class="categorias-lista" id="categoriasList">
+                            <!-- Categorías dinámicas -->
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Artículos populares</h3>
+                        <div id="postsPopularesContainer">
+                            <!-- Artículos populares dinámicos -->
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Tags</h3>
+                        <div class="tags-cloud">
+                            <a href="#" onclick="filterByTag('callcenter')">#callcenter</a>
+                            <a href="#" onclick="filterByTag('clientes')">#clientes</a>
+                            <a href="#" onclick="filterByTag('atención')">#atención</a>
+                            <a href="#" onclick="filterByTag('tecnología')">#tecnología</a>
+                            <a href="#" onclick="filterByTag('capacitación')">#capacitación</a>
+                            <a href="#" onclick="filterByTag('métricas')">#métricas</a>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+
+
+
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>© 2026 KALU CALLCENTER - Ventas Españolas | Calidad y compromiso en cada interacción</p>
+    <p style="margin-top: 10px; font-size: 0.8rem;"> 
+        <i class="fas fa-globe"></i> Especialistas en el mercado hispanohablante | 
+        <a href="admin.html" style="color: inherit; opacity: 0.6; text-decoration: none;"><i class="fas fa-lock"></i> Acceso Admin</a>
+    </p>
+</footer>
+
+<div class="redes-flotantes">
+    <a href="https://wa.me/51917539983" target="_blank" class="rs-wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://facebook.com" target="_blank" class="rs-fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank" class="rs-ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://tiktok.com" target="_blank" class="rs-tk" title="TikTok"><i class="fab fa-tiktok"></i></a>
+</div>
+
+<!-- Scripts: jQuery y controles dinámicos -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    // =============================================
+    // LISTA DE ARTÍCULOS POR DEFECTO (SEMILLA)
+    // =============================================
+    const defaultArticles = [
+        {
+            id: 1,
+            title: "Cómo mejorar la experiencia del cliente en tu callcenter",
+            category: "Atención al Cliente",
+            image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=400&fit=crop",
+            author: "Kalu Team",
+            date: "17 de junio, 2026",
+            comments: 12,
+            excerpt: "La experiencia del cliente es el factor más importante para la fidelización. Descubre estrategias efectivas para transformar tu servicio de atención al cliente y superar las expectativas de tus usuarios.",
+            content: "<p>En el mundo actual, la <strong>atención al cliente</strong> no es solo resolver quejas, sino crear una experiencia memorable. Un usuario satisfecho es el mejor embajador para tu marca.</p><p>Implementar tecnologías como CRMs modernos, sistemas omnicanal y agentes bien capacitados son el pilar para transformar llamadas ordinarias en ventas exitosas.</p><h3>Tres claves para el éxito</h3><ul><li>Empatía activa con el cliente.</li><li>Respuestas rápidas y precisas.</li><li>Seguimiento post-llamada.</li></ul>"
+        },
+        {
+            id: 2,
+            title: "5 herramientas tecnológicas para optimizar tu callcenter",
+            category: "Tecnología",
+            image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&h=150&fit=crop",
+            author: "Kalu Team",
+            date: "14 de junio, 2026",
+            comments: 4,
+            excerpt: "Conoce las herramientas esenciales (CRM, marcadores predictivos y canales integrados) que tu equipo necesita para triplicar su productividad.",
+            content: "<p>La tecnología es el gran diferenciador de los callcenters modernos. Sin las herramientas adecuadas, los agentes pierden tiempo valioso en marcar números o buscar datos.</p>"
+        },
+        {
+            id: 3,
+            title: "Cómo capacitar a tu equipo de atención al cliente",
+            category: "Capacitación",
+            image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=200&h=150&fit=crop",
+            author: "Kalu Team",
+            date: "10 de junio, 2026",
+            comments: 2,
+            excerpt: "Un equipo capacitado vende más y atiende mejor. Conoce nuestros métodos de capacitación intensiva en oratoria y persuasión comercial.",
+            content: "<p>El entrenamiento continuo garantiza altos niveles de conversión. Repasamos las mejores prácticas en juego de roles y resolución de objeciones.</p>"
+        },
+        {
+            id: 4,
+            title: "El futuro del callcenter: IA y atención personalizada",
+            category: "Tendencias",
+            image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&h=150&fit=crop",
+            author: "Kalu Team",
+            date: "05 de junio, 2026",
+            comments: 7,
+            excerpt: "La inteligencia artificial no reemplazará a los humanos, sino que los potenciará. Analizamos cómo la IA ayuda a perfilar leads.",
+            content: "<p>La automatización y el análisis de voz inteligente agilizan las llamadas complejas y perfilan el comportamiento de compra.</p>"
+        },
+        {
+            id: 5,
+            title: "Métricas clave que todo callcenter debe medir",
+            category: "Métricas",
+            image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=200&h=150&fit=crop",
+            author: "Kalu Team",
+            date: "01 de junio, 2026",
+            comments: 9,
+            excerpt: "FCR (First Contact Resolution), SLA, y porcentaje de cierres: aprende a analizar los números vitales de tu campaña.",
+            content: "<p>Los KPI determinan la rentabilidad y calidad de cada llamada. Aprende a estructurar tus informes de rendimiento comercial.</p>"
+        }
+    ];
+
+    const localStorageArticlesKey = 'kalu_blog_articles';
+
+
+    // Cargar artículos de localStorage
+    function getArticles() {
+        let list = localStorage.getItem(localStorageArticlesKey);
+        if (!list) {
+            localStorage.setItem(localStorageArticlesKey, JSON.stringify(defaultArticles));
+            return defaultArticles;
+        }
+        try {
+            return JSON.parse(list);
+        } catch (e) {
+            return defaultArticles;
+        }
+    }
+
+
+    // Inicializar y renderizar Blog
+    let articles = [];
+    let currentCategoryFilter = '';
+    let currentSearchQuery = '';
+
+    async function renderBlog() {
+        // Intentar cargar desde el servidor
+        try {
+            const res = await fetch('/api/blog/articles');
+            if (res.ok) {
+                articles = await res.json();
+            } else {
+                throw new Error();
+            }
+        } catch (e) {
+            console.log("Servidor backend no disponible. Usando base de datos local del navegador.");
+            articles = getArticles();
+        }
+
+        const container = document.getElementById('articulosContainer');
+        container.innerHTML = '';
+
+        // Filtrar artículos
+        let filtered = articles.filter(art => {
+            const matchesCategory = !currentCategoryFilter || art.category.toLowerCase() === currentCategoryFilter.toLowerCase();
+            const matchesSearch = !currentSearchQuery || 
+                art.title.toLowerCase().includes(currentSearchQuery.toLowerCase()) || 
+                art.excerpt.toLowerCase().includes(currentSearchQuery.toLowerCase());
+            return matchesCategory && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = `<p style="text-align:center; padding: 40px; color:#6b7a8f;">No se encontraron artículos con los criterios especificados.</p>`;
+            return;
+        }
+
+        // Renderizar artículo principal (el primero de la lista filtrada)
+        const principal = filtered[0];
+        const principalHtml = `
+            <article class="articulo-principal">
+                <img src="${principal.image}" alt="${principal.title}" />
+                <div class="articulo-contenido">
+                    <span class="articulo-categoria">${principal.category}</span>
+                    <h2><a href="articulo.html?id=${principal.id}">${principal.title}</a></h2>
+                    <div class="articulo-meta">
+                        <span><i class="fas fa-user"></i> ${principal.author || 'Autor'}</span>
+                        <span><i class="fas fa-calendar"></i> ${principal.date}</span>
+                        <span><i class="fas fa-comment"></i> ${principal.comments || 0} comentarios</span>
+                    </div>
+                    <p>${principal.excerpt}</p>
+                    <a href="articulo.html?id=${principal.id}" class="leer-mas">Leer más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+        `;
+        container.innerHTML += principalHtml;
+
+        // Renderizar artículos secundarios
+        if (filtered.length > 1) {
+            const secundariosContainer = document.createElement('div');
+            secundariosContainer.className = 'articulos-secundarios';
+
+            for (let i = 1; i < filtered.length; i++) {
+                const sec = filtered[i];
+                const secHtml = `
+                    <div class="articulo-secundario">
+                        <img src="${sec.image}" alt="${sec.title}" />
+                        <div class="info">
+                            <h3><a href="articulo.html?id=${sec.id}">${sec.title}</a></h3>
+                            <div class="meta">
+                                <span><i class="fas fa-calendar"></i> ${sec.date}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                secundariosContainer.innerHTML += secHtml;
+            }
+            container.appendChild(secundariosContainer);
+        }
+        
+        renderSidebarInfo();
+    }
+
+    // Renderizar categorías y populares de la barra lateral
+    function renderSidebarInfo() {
+        // Contar por categorías
+        const categoriesCounts = {};
+        articles.forEach(art => {
+            categoriesCounts[art.category] = (categoriesCounts[art.category] || 0) + 1;
+        });
+
+        const catList = document.getElementById('categoriasList');
+        catList.innerHTML = `<li><a href="#" onclick="filterByCategory('')">Ver Todo <span class="count">${articles.length}</span></a></li>`;
+        for (const [name, count] of Object.entries(categoriesCounts)) {
+            catList.innerHTML += `<li><a href="#" onclick="filterByCategory('${name}')">${name} <span class="count">${count}</span></a></li>`;
+        }
+
+        // Populares (primeros 3)
+        const popularesContainer = document.getElementById('postsPopularesContainer');
+        popularesContainer.innerHTML = '';
+        const populares = [...articles].slice(0, 3);
+        populares.forEach(art => {
+            popularesContainer.innerHTML += `
+                <div class="post-popular">
+                    <img src="${art.image}" alt="${art.title}" />
+                    <div class="info">
+                        <h4><a href="articulo.html?id=${art.id}">${art.title}</a></h4>
+                        <div class="fecha">${art.date}</div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    window.filterByCategory = function(category) {
+        currentCategoryFilter = category;
+        renderBlog();
+    };
+
+    window.filterByTag = function(tag) {
+        currentSearchQuery = tag;
+        document.getElementById('buscadorInput').value = tag;
+        renderBlog();
+    };
+
+    // Buscador
+    document.getElementById('btnBuscar').addEventListener('click', () => {
+        currentSearchQuery = document.getElementById('buscadorInput').value.trim();
+        renderBlog();
+    });
+
+    document.getElementById('buscadorInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            currentSearchQuery = document.getElementById('buscadorInput').value.trim();
+            renderBlog();
+        }
+    });
+
+    // =============================================
+    // INICIALIZACIÓN Y MENÚS
+    // =============================================
+    const navbar = document.querySelector('.menu');
+    const scrollThreshold = 60;
+
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > scrollThreshold) {
+            navbar.classList.add('navbar-fixed');
+        } else {
+            navbar.classList.remove('navbar-fixed');
+        }
+    });
+
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuList = document.querySelector('.ul');
+    
+    if (menuToggle && menuList) {
+        menuToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            menuToggle.classList.toggle('active');
+            menuList.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en cualquier enlace
+        menuList.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                menuToggle.classList.remove('active');
+                menuList.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!menuList.contains(e.target) && !menuToggle.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                menuList.classList.remove('active');
+            }
+        });
+    }
+
+    // =============================================
+    // MODO OSCURO (Dark Mode Toggle)
+    // =============================================
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = themeToggleBtn.querySelector('i');
+    
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+        document.body.classList.add('dark-mode');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    } else {
+        document.body.classList.remove('dark-mode');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+    }
+    
+    themeToggleBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        document.body.classList.toggle('dark-mode');
+        
+        if (document.body.classList.contains('dark-mode')) {
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+
+    // =============================================
+    // ALTERNAR DISEÑO DE MENÚ (Forzar Hamburguesa)
+    // =============================================
+    const layoutToggleBtn = document.getElementById('layout-toggle');
+    const menuContainer = document.querySelector('.menu');
+    const layoutIcon = layoutToggleBtn?.querySelector('i');
+    
+    // Cargar preferencia inicial de diseño
+    const savedLayout = localStorage.getItem('forced-menu-layout');
+    if (savedLayout === 'hamburger') {
+        menuContainer.classList.add('force-hamburger');
+        if (layoutIcon) {
+            layoutIcon.className = 'fas fa-toggle-on';
+            layoutIcon.style.color = '#f5c542';
+        }
+    }
+    
+    if (layoutToggleBtn) {
+        layoutToggleBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            menuContainer.classList.toggle('force-hamburger');
+            
+            if (menuContainer.classList.contains('force-hamburger')) {
+                if (layoutIcon) {
+                    layoutIcon.className = 'fas fa-toggle-on';
+                    layoutIcon.style.color = '#f5c542';
+                }
+                localStorage.setItem('forced-menu-layout', 'hamburger');
+            } else {
+                if (layoutIcon) {
+                    layoutIcon.className = 'fas fa-toggle-off';
+                    layoutIcon.style.color = '';
+                }
+                localStorage.setItem('forced-menu-layout', 'standard');
+                
+                // Si expandimos el menú, nos aseguramos de quitar el estado activo del menú móvil
+                if (menuToggle && menuList) {
+                    menuToggle.classList.remove('active');
+                    menuList.classList.remove('active');
+                }
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', renderBlog);
+</script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Artículo | KALU CALLCENTER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../stilos.css">
+    <link rel="stylesheet" href="css/stilosb.css">
+</head>
+<body>
+
+<!-- ==============================================
+     HEADER DEL BLOG
+     ============================================== -->
+<header class="header-blog">
+    <div class="contenedor">
+        <div class="menu">
+            <div class="titulo" onclick="window.location.href='../index.html'">
+                <p>
+                    <i class="fas fa-headset"></i> TELEOPERADORES <span class="gold-txt">DE ORO</span>
+                </p>
+            </div>
+            <button class="menu-toggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul class="ul">
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="../index.html#conocenos">Conócenos</a></li>      
+                    <li><a href="../index.html#servicios">Servicios</a></li>      
+                    <li><a href="../index.html#testimonios">Testimonios</a></li>
+                    <li><a href="../index.html#productos">Productos</a></li>         
+                    <li><a href="../index.html#faq">FAQ</a></li>
+                    <li><a href="../index.html#contacto">Contáctanos</a></li> 
+                    <li class="blog-grupo active"><a href="indexB.html" class="blog-link">Blog</a><a href="shorts.html" class="shorts-badge-label"><i class="fas fa-film"></i> Shorts</a></li>   
+                    <li class="cta-trabajo"><a href="../postula.html">Trabaja con Nosotros</a></li>
+                    <li class="menu-controls-row">
+                        <button id="theme-toggle" aria-label="Cambiar tema" class="theme-toggle-btn">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button id="layout-toggle" aria-label="Cambiar diseño de menú" class="layout-toggle-btn" title="Forzar menú hamburguesa">
+                            <i class="fas fa-toggle-off"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- ==============================================
+     CONTENIDO DEL ARTÍCULO (DINÁMICO)
+     ============================================== -->
+<div class="pagina">
+    <section class="blog-section">
+        <div class="contenedor" style="max-width: 800px; margin: 0 auto;" id="articleContentWrapper">
+            
+            <button class="btn-volver" onclick="window.location.href='indexB.html'">
+                <i class="fas fa-arrow-left"></i> Regresar a todos los artículos
+            </button>
+
+            <!-- Se rellenará dinámicamente -->
+            <div id="dynamicArticle">
+                <p style="text-align:center; padding: 40px;">Cargando artículo...</p>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+<!-- ==============================================
+     FOOTER GENERAL
+     ============================================== -->
+<footer>
+    <p>© 2026 KALU CALLCENTER - Ventas Españolas | Calidad y compromiso en cada interacción</p>
+    <p style="margin-top: 10px; font-size: 0.8rem;"> 
+        <i class="fas fa-globe"></i> Especialistas en el mercado hispanohablante | 
+        <a href="admin.html" style="color: inherit; opacity: 0.6; text-decoration: none;"><i class="fas fa-lock"></i> Acceso Admin</a>
+    </p>
+</footer>
+
+<div class="redes-flotantes">
+    <a href="https://wa.me/51917539983" target="_blank" class="rs-wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://facebook.com" target="_blank" class="rs-fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank" class="rs-ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://tiktok.com" target="_blank" class="rs-tk" title="TikTok"><i class="fab fa-tiktok"></i></a>
+</div>
+
+<!-- Scripts: jQuery y dinámico -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    const localStorageArticlesKey = 'kalu_blog_articles';
+
+    // Carga del artículo seleccionado
+    async function loadArticle() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const articleId = parseInt(urlParams.get('id'));
+        
+        let articlesList = [];
+        try {
+            const res = await fetch('/api/blog/articles');
+            if (res.ok) {
+                articlesList = await res.json();
+            } else {
+                throw new Error();
+            }
+        } catch (e) {
+            try {
+                articlesList = JSON.parse(localStorage.getItem(localStorageArticlesKey) || '[]');
+            } catch (err) {
+                articlesList = [];
+            }
+        }
+
+        const container = document.getElementById('dynamicArticle');
+
+        if (articlesList.length === 0) {
+            container.innerHTML = `<p style="text-align:center; padding: 40px; color:#ff4a5a;">No hay artículos guardados en el sistema.</p>`;
+            return;
+        }
+
+        // Buscar el artículo por ID, si no se especifica ID o no se encuentra, usar el primero
+        let article = articlesList.find(a => a.id === articleId);
+        if (!article) {
+            article = articlesList[0];
+        }
+
+        container.innerHTML = `
+            <article style="background: white; border-radius: 28px; overflow: hidden; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-top: 20px;" class="dynamic-card-item">
+                <span class="articulo-categoria" style="margin-bottom: 20px;">${article.category}</span>
+                <h1 style="font-family: 'Montserrat', sans-serif; font-size: 2.5rem; color: #0f172a; margin-bottom: 20px; line-height: 1.2;">${article.title}</h1>
+                
+                <div class="articulo-meta" style="margin-bottom: 30px; border-bottom: 1px solid #f0eaf5; padding-bottom: 20px;">
+                    <span><i class="fas fa-user"></i> Autor: ${article.author || 'Kalu Team'}</span>
+                    <span><i class="fas fa-calendar"></i> ${article.date}</span>
+                </div>
+
+                <img src="${article.image}" alt="${article.title}" style="width: 100%; max-height: 450px; object-fit: cover; border-radius: 16px; margin-bottom: 30px;">
+
+                <div style="color: #4a5568; line-height: 1.8; font-size: 1.05rem;" class="article-body-text">
+                    ${article.content}
+                </div>
+            </article>
+        `;
+    }
+
+    // =============================================
+    // CONTROLES DE NAVEGACIÓN Y MODO OSCURO
+    // =============================================
+    const navbar = document.querySelector('.menu');
+    const scrollThreshold = 60;
+
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > scrollThreshold) {
+            navbar.classList.add('navbar-fixed');
+        } else {
+            navbar.classList.remove('navbar-fixed');
+        }
+    });
+
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuList = document.querySelector('.ul');
+    
+    if (menuToggle && menuList) {
+        menuToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            menuToggle.classList.toggle('active');
+            menuList.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en cualquier enlace
+        menuList.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                menuToggle.classList.remove('active');
+                menuList.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!menuList.contains(e.target) && !menuToggle.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                menuList.classList.remove('active');
+            }
+        });
+    }
+
+    // Modo Oscuro
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = themeToggleBtn.querySelector('i');
+    
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+        document.body.classList.add('dark-mode');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    } else {
+        document.body.classList.remove('dark-mode');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+    }
+    
+    themeToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.body.classList.toggle('dark-mode');
+        
+        if (document.body.classList.contains('dark-mode')) {
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+
+    // =============================================
+    // ALTERNAR DISEÑO DE MENÚ (Forzar Hamburguesa)
+    // =============================================
+    const layoutToggleBtn = document.getElementById('layout-toggle');
+    const menuContainer = document.querySelector('.menu');
+    const layoutIcon = layoutToggleBtn?.querySelector('i');
+    
+    // Cargar preferencia inicial de diseño
+    const savedLayout = localStorage.getItem('forced-menu-layout');
+    if (savedLayout === 'hamburger') {
+        menuContainer.classList.add('force-hamburger');
+        if (layoutIcon) {
+            layoutIcon.className = 'fas fa-toggle-on';
+            layoutIcon.style.color = '#f5c542';
+        }
+    }
+    
+    if (layoutToggleBtn) {
+        layoutToggleBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            menuContainer.classList.toggle('force-hamburger');
+            
+            if (menuContainer.classList.contains('force-hamburger')) {
+                if (layoutIcon) {
+                    layoutIcon.className = 'fas fa-toggle-on';
+                    layoutIcon.style.color = '#f5c542';
+                }
+                localStorage.setItem('forced-menu-layout', 'hamburger');
+            } else {
+                if (layoutIcon) {
+                    layoutIcon.className = 'fas fa-toggle-off';
+                    layoutIcon.style.color = '';
+                }
+                localStorage.setItem('forced-menu-layout', 'standard');
+                
+                // Si expandimos el menú, nos aseguramos de quitar el estado activo del menú móvil
+                if (menuToggle && menuList) {
+                    menuToggle.classList.remove('active');
+                    menuList.classList.remove('active');
+                }
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', loadArticle);
+</script>
+</body>
+</html>

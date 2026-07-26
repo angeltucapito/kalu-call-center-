@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Panel de Administración | Kalu Callcenter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../stilos.css">
+    <link rel="stylesheet" href="css/stilosb.css">
+    <style>
+        /* Estilos específicos y exclusivos para el panel de administración */
+        .admin-page {
+            background-color: #0b0f19;
+            min-height: 100vh;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .login-box {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(179, 136, 255, 0.2);
+            border-radius: 28px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .login-box h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: #f8fafc;
+        }
+
+        .login-box p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .admin-dashboard {
+            flex: 1;
+            padding: 40px 0;
+            display: none; /* Se activa tras login */
+        }
+
+        .admin-card {
+            background: #1e293b;
+            border-radius: 32px;
+            border: 1px solid rgba(179, 136, 255, 0.15);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            padding: 40px;
+            margin-top: 30px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(179, 136, 255, 0.15);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .admin-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            color: #f8fafc;
+            margin: 0;
+        }
+
+        .admin-nav {
+            display: flex;
+            gap: 12px;
+        }
+
+        .admin-nav-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
+            transition: all 0.25s ease;
+        }
+
+        .admin-nav-btn:hover {
+            background: rgba(167, 139, 250, 0.1);
+            color: #a78bfa;
+        }
+
+        .admin-nav-btn.active {
+            background: rgba(167, 139, 250, 0.2);
+            border-color: #a78bfa;
+            color: #f8fafc;
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, #ff4a5a, #d6244f);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .btn-logout:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 16px rgba(255, 74, 90, 0.2);
+        }
+
+        /* Forms in admin page */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-panel {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid rgba(179, 136, 255, 0.1);
+        }
+
+        .form-panel h3 {
+            text-align: left;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: #f8fafc;
+        }
+
+        .form-panel h3:after {
+            margin: 10px 0 0;
+            width: 45px;
+        }
+
+        /* List styling */
+        .admin-items-list {
+            max-height: 400px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-right: 6px;
+        }
+
+        .admin-items-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .admin-items-list::-webkit-scrollbar-thumb {
+            background: rgba(167, 139, 250, 0.25);
+            border-radius: 10px;
+        }
+
+        .admin-item-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(179, 136, 255, 0.1);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .admin-item-card:hover {
+            border-color: rgba(167, 139, 250, 0.3);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .admin-item-card img {
+            width: 70px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .admin-item-card .details {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .admin-item-card .title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #f8fafc;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .admin-item-card .meta {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .btn-view-site {
+            background: linear-gradient(135deg, #f5c542, #e0a830);
+            color: #0b0f19;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-view-site:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 197, 66, 0.15);
+        }
+    </style>
+</head>
+<body class="admin-page">
+
+    <!-- PANTALLA DE ACCESO (LOGIN) -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <i class="fas fa-lock" style="font-size: 3rem; color: #a78bfa; margin-bottom: 20px;"></i>
+            <h2>Acceso Administrativo</h2>
+            <p>Ingresa las credenciales de tu empresa para gestionar el Blog y los Shorts.</p>
+            <form id="formLogin">
+                <div class="form-group" style="text-align: left;">
+                    <label for="adminUser">Usuario</label>
+                    <input type="text" id="adminUser" placeholder="admin" required style="width: 100%;">
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label for="adminPassword">Contraseña</label>
+                    <input type="password" id="adminPassword" placeholder="••••••••" required style="width: 100%;">
+                </div>
+                <button type="submit" class="btn-publicar-short" style="width: 100%; margin-top: 10px;">Entrar al Panel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PANELES DE ADMINISTRACIÓN (DASHBOARD) -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <div class="contenedor">
+            <div class="admin-card">
+                
+                <div class="admin-header">
+                    <div>
+                        <h1>⚙️ Panel de Control</h1>
+                        <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 5px;">Empresa: KALU CALLCENTER</p>
+                    </div>
+                    <div style="display: flex; gap: 15px; align-items: center;">
+                        <div class="admin-nav">
+                            <button class="admin-nav-btn active" data-panel="panel-shorts"><i class="fas fa-video"></i> Shorts</button>
+                            <button class="admin-nav-btn" data-panel="panel-blog"><i class="fas fa-blog"></i> Blog</button>
+                        </div>
+                        <button class="btn-logout" id="btnLogout">Cerrar Sesión</button>
+                    </div>
+                </div>
+
+                <!-- PANEL 1: SHORTS -->
+                <div class="admin-panel-content active" id="panel-shorts">
+                    <div class="form-grid">
+                        
+                        <div style="display: flex; flex-direction: column; gap: 20px;">
+                            <div class="form-panel">
+                                <h3>Vincular Canal de TikTok</h3>
+                                <form id="formTiktokAccount">
+                                    <div class="form-group">
+                                        <label for="tiktokAccountInput">Nombre de Cuenta de TikTok</label>
+                                        <input type="text" id="tiktokAccountInput" placeholder="Ej: @kalucallcenter" required>
+                                        <small class="form-help">Ingresa el usuario de la cuenta para vincular el feed automático.</small>
+                                    </div>
+                                    <button type="submit" class="btn-publicar-short">Guardar Cuenta</button>
+                                </form>
+                            </div>
+
+                            <div class="form-panel">
+                                <h3>Agregar Video de TikTok Manual</h3>
+                                <form id="formTiktokVideo">
+                                    <div class="form-group">
+                                        <label for="tiktokVideoUrl">URL del Video de TikTok</label>
+                                        <input type="url" id="tiktokVideoUrl" placeholder="Ej: https://www.tiktok.com/@user/video/12345..." required>
+                                        <small class="form-help">Opción ultra-estable si falla la vinculación automática.</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="tiktokVideoTitle">Título del Video (Opcional)</label>
+                                        <input type="text" id="tiktokVideoTitle" placeholder="Ej: Presentación de Ventas">
+                                    </div>
+                                    <button type="submit" class="btn-publicar-short">Añadir Video</button>
+                                </form>
+                            </div>
+
+                            <div class="form-panel">
+                                <h3>Subir Video Local (.mp4)</h3>
+                                <form id="formUploadLocalVideo">
+                                    <div class="form-group">
+                                        <label for="localTitle">Título del Video</label>
+                                        <input type="text" id="localTitle" placeholder="Ej: Consejos de Venta Telefónica" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="localAuthor">Autor</label>
+                                        <input type="text" id="localAuthor" placeholder="Ej: Equipo Kalu" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="localFile" class="file-label">
+                                            <i class="fas fa-cloud-upload-alt"></i> Cargar Archivo de Video
+                                        </label>
+                                        <input type="file" id="localFile" accept="video/mp4,video/webm" required>
+                                        <div id="localFileName" class="file-name-display">Ningún archivo seleccionado</div>
+                                    </div>
+                                    <button type="submit" class="btn-publicar-short">Subir a IndexedDB</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="form-panel">
+                            <h3>Gestión de Videos Cargados</h3>
+                            <div class="admin-items-list" id="shortsListContainer">
+                                <!-- Cargado dinámicamente -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- PANEL 2: BLOG -->
+                <div class="admin-panel-content" id="panel-blog" style="display: none;">
+                    <div class="form-grid">
+                        
+                        <div class="form-panel">
+                            <h3>Crear Nuevo Artículo</h3>
+                            <form id="formAddArticle">
+                                <div class="form-group">
+                                    <label for="articleTitle">Título del Artículo</label>
+                                    <input type="text" id="articleTitle" placeholder="Ej: Estrategias de retención de clientes" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="articleCategory">Categoría</label>
+                                    <input type="text" id="articleCategory" placeholder="Ej: Liderazgo, Métricas, Ventas" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="articleExcerpt">Extracto o Resumen Breve</label>
+                                    <input type="text" id="articleExcerpt" placeholder="Resumen de 2 líneas para el feed principal..." required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="articleImageOption">Imagen de Portada</label>
+                                    <div style="display:flex; gap:10px; margin-bottom:8px;">
+                                        <input type="text" id="articleImageUrl" placeholder="Pega URL de imagen (Unsplash, etc.)" style="flex:1;">
+                                        <span style="align-self:center; font-size:0.8rem; color:#94a3b8;">o</span>
+                                        <label for="articleImageFile" class="admin-nav-btn" style="margin:0; font-size:0.8rem; padding:8px 12px; display:inline-flex; align-items:center; gap:5px; height:max-content;"><i class="fas fa-upload"></i> Subir</label>
+                                        <input type="file" id="articleImageFile" accept="image/*" style="display:none;">
+                                    </div>
+                                    <div id="articleImageName" class="file-name-display">Ningún archivo cargado</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="articleContent">Contenido del Artículo (Puedes usar HTML)</label>
+                                    <textarea id="articleContent" rows="8" placeholder="Escribe el desarrollo completo del artículo aquí. Soporta etiquetas HTML como <p>, <h3>, <ul>, etc." required style="width: 100%; padding: 12px; border-radius: 14px; background: #0f172a; border: 1px solid rgba(179, 136, 255, 0.15); color: #f8fafc; outline: none; font-family: inherit; resize: vertical;"></textarea>
+                                </div>
+                                <button type="submit" class="btn-publicar-short">Publicar Artículo</button>
+                            </form>
+                        </div>
+
+                        <div class="form-panel">
+                            <h3>Artículos Publicados</h3>
+                            <div class="admin-items-list" id="articlesListContainer">
+                                <!-- Cargado dinámicamente -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; text-align: center; border-top: 1px solid rgba(179, 136, 255, 0.1); padding-top: 20px;">
+                    <a href="../index.html" class="btn-view-site"><i class="fas fa-home"></i> Ver Sitio Web</a>
+                    <a href="indexB.html" class="btn-view-site" style="background:transparent; color:#f8fafc; border:1px solid rgba(255,255,255,0.2); margin-left:10px;"><i class="fas fa-book-open"></i> Ver Blog</a>
+                    <a href="shorts.html" class="btn-view-site" style="background:transparent; color:#f8fafc; border:1px solid rgba(255,255,255,0.2); margin-left:10px;"><i class="fas fa-video"></i> Ver Shorts</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- REUTILIZAMOS SCRIPTS PARA INDEXEDDB, LOCALSTORAGE Y LOGOUT -->
+    <script>
+    // ============================================================================
+    // CONFIGURACIÓN DE ACCESO SEGURO
+    // ============================================================================
+    const sessionLoginKey = 'kalu_admin_logged';
+
+    document.getElementById('formLogin').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = document.getElementById('adminUser').value.trim();
+        const pass = document.getElementById('adminPassword').value;
+
+        // Credenciales estáticas de la empresa
+        if (user === 'admin' && pass === 'kalu123') {
+            sessionStorage.setItem(sessionLoginKey, 'true');
+            checkLoginState();
+        } else {
+            alert('Usuario o contraseña incorrectos.');
+        }
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+        sessionStorage.removeItem(sessionLoginKey);
+        checkLoginState();
+    });
+
+    function checkLoginState() {
+        const logged = sessionStorage.getItem(sessionLoginKey);
+        if (logged === 'true') {
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('adminDashboard').style.display = 'block';
+            initializeAdminData();
+        } else {
+            document.getElementById('loginContainer').style.display = 'flex';
+            document.getElementById('adminDashboard').style.display = 'none';
+        }
+    }
+
+    // ============================================================================
+    // TABS NAVEGACIÓN
+    // ============================================================================
+    document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.admin-panel-content').forEach(c => {
+                c.style.display = 'none';
+                c.classList.remove('active');
+            });
+
+            btn.classList.add('active');
+            const panelId = btn.getAttribute('data-panel');
+            const panel = document.getElementById(panelId);
+            panel.style.display = 'block';
+            panel.classList.add('active');
+        });
+    });
+
+    // ============================================================================
+    // DATABASE INDEXEDDB
+    // ============================================================================
+    const DB_NAME = 'kalu_shorts_db';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'local_videos';
+
+    function openDB() {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open(DB_NAME, DB_VERSION);
+            request.onupgradeneeded = (e) => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                    db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+                }
+            };
+            request.onsuccess = (e) => resolve(e.target.result);
+            request.onerror = (e) => reject(e.target.error);
+        });
+    }
+
+    async function saveLocalVideo(title, author, file) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const store = transaction.objectStore(STORE_NAME);
+            const record = {
+                title,
+                author,
+                videoBlob: file,
+                timestamp: Date.now()
+            };
+            const request = store.add(record);
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    async function getLocalVideos() {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction([STORE_NAME], 'readonly');
+            const store = transaction.objectStore(STORE_NAME);
+            const request = store.getAll();
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    async function deleteLocalVideo(id) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const store = transaction.objectStore(STORE_NAME);
+            const request = store.delete(id);
+            request.onsuccess = () => resolve();
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    // ============================================================================
+    // DETECCIÓN DE MODO SERVIDOR (BASE DE DATOS COMPARTIDA)
+    // ============================================================================
+    let serverMode = false;
+
+    async function checkServerMode() {
+        try {
+            const res = await fetch('/api/shorts/config');
+            if (res.ok) {
+                serverMode = true;
+                console.log("Conectado con éxito a la Base de Datos del Servidor Node.js");
+            } else {
+                throw new Error();
+            }
+        } catch(e) {
+            serverMode = false;
+            console.log("Servidor backend desconectado. Usando bases de datos internas del navegador.");
+        }
+    }
+
+    // ============================================================================
+    // VARIABLES LOCAL STORAGE DE FALLBACK
+    // ============================================================================
+    const localStorageTiktokAccountKey = 'kalu_tiktok_account';
+    const localStorageTiktokManualKey = 'kalu_tiktok_manual_videos';
+    const localStorageArticlesKey = 'kalu_blog_articles';
+
+    async function initializeAdminData() {
+        await checkServerMode();
+        
+        // Cargar TikTok config
+        if (serverMode) {
+            try {
+                const res = await fetch('/api/shorts/config');
+                if (res.ok) {
+                    const config = await res.json();
+                    document.getElementById('tiktokAccountInput').value = config.tiktokAccount || '';
+                }
+            } catch(e) {}
+            
+            const uploadBtn = document.querySelector('#formUploadLocalVideo button[type="submit"]');
+            if (uploadBtn) uploadBtn.textContent = "Subir al Servidor";
+        } else {
+            document.getElementById('tiktokAccountInput').value = localStorage.getItem(localStorageTiktokAccountKey) || '';
+            
+            const uploadBtn = document.querySelector('#formUploadLocalVideo button[type="submit"]');
+            if (uploadBtn) uploadBtn.textContent = "Subir a IndexedDB";
+        }
+
+        // Cargar listas
+        renderShortsList();
+        renderArticlesList();
+    }
+
+    // ============================================================================
+    // SHORTS LOGIC
+    // ============================================================================
+    function getTikTokManualVideos() {
+        try {
+            return JSON.parse(localStorage.getItem(localStorageTiktokManualKey) || '[]');
+        } catch(e) {
+            return [];
+        }
+    }
+
+    function extractTikTokId(url) {
+        try {
+            const match = url.match(/\/video\/(\d+)/);
+            if (match) return match[1];
+            const matchV = url.match(/\/v\/(\d+)/);
+            if (matchV) return matchV[1];
+        } catch (e) {}
+        return null;
+    }
+
+    // Cargar nombre de archivo local
+    document.getElementById('localFile').addEventListener('change', function(e) {
+        const name = e.target.files[0]?.name || 'Ningún archivo seleccionado';
+        document.getElementById('localFileName').textContent = name;
+    });
+
+    // Guardar cuenta de TikTok
+    document.getElementById('formTiktokAccount').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const account = document.getElementById('tiktokAccountInput').value.trim();
+        
+        if (serverMode) {
+            try {
+                // Obtener configuración actual
+                const configRes = await fetch('/api/shorts/config');
+                const config = await configRes.json();
+                config.tiktokAccount = account;
+
+                const saveRes = await fetch('/api/shorts/config', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(config)
+                });
+                if (saveRes.ok) {
+                    alert('Cuenta de TikTok guardada con éxito en la Base de Datos.');
+                } else {
+                    throw new Error();
+                }
+            } catch(err) {
+                alert('Error al guardar en el servidor: ' + err);
+            }
+        } else {
+            localStorage.setItem(localStorageTiktokAccountKey, account);
+            alert('Cuenta vinculada con éxito localmente.');
+        }
+    });
+
+    // Añadir video manual de TikTok
+    document.getElementById('formTiktokVideo').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const url = document.getElementById('tiktokVideoUrl').value.trim();
+        const title = document.getElementById('tiktokVideoTitle').value.trim() || 'TikTok Video';
+        
+        if (!url) return;
+        if (!extractTikTokId(url)) {
+            alert('Formato de video de TikTok inválido. Asegúrate de que contenga /video/ID');
+            return;
+        }
+
+        if (serverMode) {
+            try {
+                const configRes = await fetch('/api/shorts/config');
+                const config = await configRes.json();
+                if (!config.tiktokManualVideos) config.tiktokManualVideos = [];
+                
+                // Comparar URLs de forma segura (soporta cadenas antiguas u objetos)
+                const exists = config.tiktokManualVideos.some(v => (typeof v === 'object' ? v.url : v) === url);
+                if (exists) {
+                    alert('El video ya se encuentra en la base de datos.');
+                    return;
+                }
+
+                config.tiktokManualVideos.push({ url, title });
+                const saveRes = await fetch('/api/shorts/config', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(config)
+                });
+                if (saveRes.ok) {
+                    alert('Video de TikTok agregado con éxito a la Base de Datos.');
+                }
+            } catch(err) {
+                alert('Error en servidor: ' + err);
+            }
+        } else {
+            const list = getTikTokManualVideos();
+            const exists = list.some(v => (typeof v === 'object' ? v.url : v) === url);
+            if (exists) {
+                alert('El video ya se encuentra en el listado local.');
+                return;
+            }
+            list.push({ url, title });
+            localStorage.setItem(localStorageTiktokManualKey, JSON.stringify(list));
+            alert('Video de TikTok añadido localmente.');
+        }
+        
+        document.getElementById('tiktokVideoUrl').value = '';
+        document.getElementById('tiktokVideoTitle').value = '';
+        renderShortsList();
+    });
+
+    // Subir video local
+    document.getElementById('formUploadLocalVideo').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = document.getElementById('localTitle').value.trim();
+        const author = document.getElementById('localAuthor').value.trim();
+        const fileInput = document.getElementById('localFile');
+        const file = fileInput.files[0];
+
+        if (!file) return alert('Selecciona un archivo de video.');
+
+        if (serverMode) {
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('author', author);
+            formData.append('videoFile', file);
+
+            try {
+                // Renderizar un loader simple de subida
+                document.getElementById('localFileName').textContent = "Subiendo archivo al servidor...";
+                const res = await fetch('/api/shorts/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                if (res.ok) {
+                    alert('¡Video subido con éxito y guardado en el Servidor!');
+                } else {
+                    const errData = await res.json();
+                    throw new Error(errData.error || 'Error en subida');
+                }
+            } catch(err) {
+                alert('Error al subir al servidor: ' + err.message);
+                document.getElementById('localFileName').textContent = file.name;
+                return;
+            }
+        } else {
+            try {
+                await saveLocalVideo(title, author, file);
+                alert('¡Video guardado con éxito localmente en tu navegador!');
+            } catch(err) {
+                alert('Error al subir localmente: ' + err);
+                return;
+            }
+        }
+
+        document.getElementById('localTitle').value = '';
+        document.getElementById('localAuthor').value = '';
+        fileInput.value = '';
+        document.getElementById('localFileName').textContent = 'Ningún archivo seleccionado';
+        renderShortsList();
+    });
+
+    // Renderizar la lista de videos del panel
+    async function renderShortsList() {
+        const container = document.getElementById('shortsListContainer');
+        container.innerHTML = '<p style="color:#94a3b8; text-align:center; padding:15px;">Cargando lista...</p>';
+
+        let html = '';
+        let hasVideos = false;
+        let locals = [];
+        let manualTiktok = [];
+
+        if (serverMode) {
+            try {
+                const localRes = await fetch('/api/shorts/local');
+                if (localRes.ok) locals = await localRes.json();
+                
+                const configRes = await fetch('/api/shorts/config');
+                if (configRes.ok) {
+                    const config = await configRes.json();
+                    manualTiktok = config.tiktokManualVideos || [];
+                }
+            } catch(e) {}
+        } else {
+            try { locals = await getLocalVideos(); } catch(e) {}
+            manualTiktok = getTikTokManualVideos();
+        }
+
+        if (locals.length > 0) {
+            hasVideos = true;
+            html += `<h4 style="margin: 10px 0 5px; color:#a78bfa; font-size:0.85rem; text-transform:uppercase;">Videos en Servidor / Navegador</h4>`;
+            locals.forEach(v => {
+                html += `
+                    <div class="admin-item-card">
+                        <div class="details">
+                            <span class="title">${v.title}</span>
+                            <span class="meta">${serverMode ? 'Servidor' : 'IndexedDB'} | Por: ${v.author}</span>
+                        </div>
+                        <button class="delete-btn" onclick="deleteLocal(${v.id})" style="border:none;background:transparent;color:#ff4a5a;cursor:pointer;"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+            });
+        }
+
+        if (manualTiktok.length > 0) {
+            hasVideos = true;
+            html += `<h4 style="margin: 20px 0 5px; color:#a78bfa; font-size:0.85rem; text-transform:uppercase;">Enlaces TikTok Manuales</h4>`;
+            manualTiktok.forEach((videoItem, i) => {
+                const url = typeof videoItem === 'object' ? videoItem.url : videoItem;
+                const title = typeof videoItem === 'object' ? videoItem.title : `TikTok Video #${i + 1}`;
+                const vidId = extractTikTokId(url);
+                html += `
+                    <div class="admin-item-card">
+                        <div class="details">
+                            <span class="title">${title}</span>
+                            <span class="meta">TikTok ID: ${vidId} | ${url.substring(0, 45)}...</span>
+                        </div>
+                        <button class="delete-btn" onclick="deleteManualTiktok(${serverMode ? '\'' + url + '\'' : i})" style="border:none;background:transparent;color:#ff4a5a;cursor:pointer;"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+            });
+        }
+
+        if (!hasVideos) {
+            container.innerHTML = '<p style="color:#94a3b8; text-align:center; padding: 20px;">No has subido ningún video.</p>';
+        } else {
+            container.innerHTML = html;
+        }
+    }
+
+    window.deleteLocal = async function(id) {
+        if (confirm('¿Seguro que deseas eliminar este video local?')) {
+            if (serverMode) {
+                try {
+                    const res = await fetch(`/api/shorts/local/${id}`, { method: 'DELETE' });
+                    if (res.ok) alert('Video eliminado del servidor.');
+                } catch(e) { alert('Error: ' + e); }
+            } else {
+                await deleteLocalVideo(id);
+                alert('Video eliminado localmente.');
+            }
+            renderShortsList();
+        }
+    };
+
+    window.deleteManualTiktok = async function(param) {
+        if (confirm('¿Seguro que deseas eliminar este enlace de TikTok?')) {
+            if (serverMode) {
+                try {
+                    const configRes = await fetch('/api/shorts/config');
+                    const config = await configRes.json();
+                    config.tiktokManualVideos = (config.tiktokManualVideos || []).filter(u => u !== param);
+                    
+                    const saveRes = await fetch('/api/shorts/config', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(config)
+                    });
+                    if (saveRes.ok) alert('Enlace eliminado del servidor.');
+                } catch(e) { alert('Error: ' + e); }
+            } else {
+                const index = parseInt(param);
+                const list = getTikTokManualVideos();
+                list.splice(index, 1);
+                localStorage.setItem(localStorageTiktokManualKey, JSON.stringify(list));
+                alert('Enlace eliminado localmente.');
+            }
+            renderShortsList();
+        }
+    };
+
+    // ============================================================================
+    // BLOG LOGIC
+    // ============================================================================
+    function getArticles() {
+        const list = localStorage.getItem(localStorageArticlesKey);
+        try {
+            return list ? JSON.parse(list) : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    let loadedCoverImageBase64 = '';
+
+    // Manejar subida de archivo para portada de artículo
+    document.getElementById('articleImageFile').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) {
+            document.getElementById('articleImageName').textContent = 'Ningún archivo cargado';
+            loadedCoverImageBase64 = '';
+            return;
+        }
+
+        document.getElementById('articleImageName').textContent = file.name;
+        
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+            loadedCoverImageBase64 = evt.target.result;
+            // Vaciar el campo url de texto para no confundir
+            document.getElementById('articleImageUrl').value = '';
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // Publicar nuevo artículo
+    document.getElementById('formAddArticle').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = document.getElementById('articleTitle').value.trim();
+        const category = document.getElementById('articleCategory').value.trim();
+        const excerpt = document.getElementById('articleExcerpt').value.trim();
+        const textUrl = document.getElementById('articleImageUrl').value.trim();
+        const content = document.getElementById('articleContent').value.trim();
+
+        let image = textUrl || loadedCoverImageBase64;
+
+        if (!image) {
+            alert('Por favor ingresa una URL de imagen o sube un archivo de imagen para la portada.');
+            return;
+        }
+
+        const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+        const d = new Date();
+        const formattedDate = `${d.getDate()} de ${meses[d.getMonth()]}, ${d.getFullYear()}`;
+
+        const articleData = {
+            title,
+            category,
+            image,
+            author: "Empresa Admin",
+            date: formattedDate,
+            excerpt,
+            content
+        };
+
+        if (serverMode) {
+            try {
+                const res = await fetch('/api/blog/articles', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(articleData)
+                });
+                if (res.ok) {
+                    alert('¡Artículo guardado correctamente en la Base de Datos del Servidor!');
+                } else {
+                    throw new Error();
+                }
+            } catch(err) {
+                alert('Error al publicar artículo en el servidor: ' + err);
+                return;
+            }
+        } else {
+            const articlesList = getArticles();
+            const newArticle = {
+                id: Date.now(),
+                ...articleData,
+                comments: 0
+            };
+            articlesList.unshift(newArticle);
+            localStorage.setItem(localStorageArticlesKey, JSON.stringify(articlesList));
+            alert('¡Artículo publicado localmente en el navegador!');
+        }
+
+        // Limpiar formulario
+        document.getElementById('articleTitle').value = '';
+        document.getElementById('articleCategory').value = '';
+        document.getElementById('articleExcerpt').value = '';
+        document.getElementById('articleImageUrl').value = '';
+        document.getElementById('articleImageFile').value = '';
+        document.getElementById('articleImageName').textContent = 'Ningún archivo cargado';
+        document.getElementById('articleContent').value = '';
+        loadedCoverImageBase64 = '';
+
+        renderArticlesList();
+    });
+
+    // Renderizar lista de artículos en el panel
+    async function renderArticlesList() {
+        const container = document.getElementById('articlesListContainer');
+        container.innerHTML = '<p style="color:#94a3b8; text-align:center; padding:15px;">Cargando artículos...</p>';
+
+        let list = [];
+        if (serverMode) {
+            try {
+                const res = await fetch('/api/blog/articles');
+                if (res.ok) list = await res.json();
+            } catch(e) {}
+        } else {
+            list = getArticles();
+        }
+
+        if (list.length === 0) {
+            container.innerHTML = '<p style="color:#94a3b8; text-align:center; padding:20px;">No hay artículos publicados.</p>';
+            return;
+        }
+
+        let html = '';
+        list.forEach((art) => {
+            html += `
+                <div class="admin-item-card">
+                    <img src="${art.image}" alt="${art.title}">
+                    <div class="details">
+                        <span class="title">${art.title}</span>
+                        <span class="meta">${art.category} | ${art.date}</span>
+                    </div>
+                    <button class="delete-btn" onclick="deleteArticle(${art.id})" style="border:none;background:transparent;color:#ff4a5a;cursor:pointer;"><i class="fas fa-trash"></i></button>
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+    }
+
+    window.deleteArticle = async function(id) {
+        if (confirm('¿Seguro que deseas eliminar este artículo de blog?')) {
+            if (serverMode) {
+                try {
+                    const res = await fetch(`/api/blog/articles/${id}`, { method: 'DELETE' });
+                    if (res.ok) alert('Artículo eliminado del servidor.');
+                } catch(e) { alert('Error: ' + e); }
+            } else {
+                let list = getArticles();
+                list = list.filter(a => a.id !== id);
+                localStorage.setItem(localStorageArticlesKey, JSON.stringify(list));
+                alert('Artículo eliminado localmente.');
+            }
+            renderArticlesList();
+        }
+    };
+
+    // Al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+        // Cargar el modo oscuro si está guardado en localStorage
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+            document.body.classList.add('dark-mode');
+        }
+        checkLoginState();
+    });
+</script>
+</body>
+</html>

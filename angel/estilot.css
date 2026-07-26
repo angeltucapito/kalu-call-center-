@@ -1,0 +1,436 @@
+/* ============================================================
+   HOJA DE ESTILOS DEL FORMULARIO DE POSTULACIÓN (estilot.css)
+   Pertenece a: postula.html
+   Alineado con el diseño estético de stilos.css
+   ============================================================ */
+
+/* Light Mode (Estilo por defecto) */
+.postula-section {
+    background-color: #ffffff;
+    padding: 60px 0 100px;
+}
+
+.postula-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 50px;
+    background: linear-gradient(135deg, #faf8ff 0%, #fefaf0 100%);
+    border-radius: 40px;
+    padding: 50px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(179, 136, 255, 0.15);
+}
+
+.postula-info h4 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 15px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.postula-info p {
+    color: #475569;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.postula-beneficios {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.beneficio-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.beneficio-item i {
+    font-size: 1.5rem;
+    color: #6b3fa0;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.beneficio-item h5 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.beneficio-item p {
+    font-size: 0.95rem;
+    color: #6b7a8f;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+/* Estilos del Formulario */
+.form-postulacion {
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 35px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(179, 136, 255, 0.12);
+}
+
+.form-postulacion h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 5px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.form-postulacion .subhead {
+    display: block;
+    font-size: 0.9rem;
+    color: #6b7a8f;
+    margin-bottom: 25px;
+    border-left: none;
+    padding-left: 0;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a78bfa;
+    font-size: 1rem;
+    transition: color 0.3s;
+    pointer-events: none;
+}
+
+.textarea-group .input-icon {
+    top: 24px;
+    transform: none;
+}
+
+.form-postulacion input,
+.form-postulacion select,
+.form-postulacion textarea {
+    width: 100%;
+    padding: 13px 20px 13px 48px;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    color: #0f172a;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: none;
+    margin-bottom: 0;
+}
+
+.form-postulacion textarea {
+    resize: none;
+    min-height: 100px;
+    padding-top: 15px;
+}
+
+.form-postulacion select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a78bfa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+    background-size: 1.1rem;
+    padding-right: 3rem;
+}
+
+.form-postulacion input:focus,
+.form-postulacion select:focus,
+.form-postulacion textarea:focus {
+    background: #ffffff;
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.15);
+}
+
+.form-postulacion input:focus + .input-icon,
+.form-postulacion select:focus + .input-icon,
+.form-postulacion textarea:focus + .input-icon {
+    color: #6b3fa0;
+}
+
+/* Botón de Enviar */
+.btn-postula-submit {
+    width: 100%;
+    background: linear-gradient(135deg, #b388ff, #6b3fa0);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 10px 20px -8px rgba(107, 63, 160, 0.4);
+    font-family: inherit;
+    margin-top: 10px;
+}
+
+.btn-postula-submit i {
+    transition: transform 0.3s;
+}
+
+.btn-postula-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 25px -8px rgba(107, 63, 160, 0.5);
+    background: linear-gradient(135deg, #c9a8ff, #7a4db5);
+}
+
+.btn-postula-submit:hover i {
+    transform: translateX(4px);
+}
+
+.btn-postula-submit:active {
+    transform: translateY(0);
+}
+
+/* ============================================================
+   ESTILOS DE MODO OSCURO (dark-mode)
+   ============================================================ */
+body.dark-mode .postula-section {
+    background-color: #0f172a;
+}
+
+body.dark-mode .postula-wrapper {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border-color: rgba(179, 136, 255, 0.15);
+}
+
+body.dark-mode .postula-info h4 {
+    color: #f8fafc;
+}
+
+body.dark-mode .postula-info p {
+    color: #cbd5e1;
+}
+
+body.dark-mode .beneficio-item i {
+    color: #a78bfa;
+}
+
+body.dark-mode .beneficio-item h5 {
+    color: #f8fafc;
+}
+
+body.dark-mode .beneficio-item p {
+    color: #94a3b8;
+}
+
+body.dark-mode .form-postulacion {
+    background: #1e293b;
+    border-color: rgba(179, 136, 255, 0.15);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .form-postulacion h4 {
+    color: #f8fafc;
+}
+
+body.dark-mode .form-postulacion .subhead {
+    color: #94a3b8;
+}
+
+body.dark-mode .form-postulacion input,
+body.dark-mode .form-postulacion select,
+body.dark-mode .form-postulacion textarea {
+    background: #0f172a;
+    border-color: rgba(179, 136, 255, 0.15);
+    color: #f8fafc;
+}
+
+body.dark-mode .form-postulacion select option {
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+body.dark-mode .form-postulacion input:focus,
+body.dark-mode .form-postulacion select:focus,
+body.dark-mode .form-postulacion textarea:focus {
+    background: #0f172a;
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.2);
+}
+
+body.dark-mode .form-postulacion input:focus + .input-icon,
+body.dark-mode .form-postulacion select:focus + .input-icon,
+body.dark-mode .form-postulacion textarea:focus + .input-icon {
+    color: #fbbf24;
+}
+
+body.dark-mode .btn-postula-submit {
+    background: linear-gradient(135deg, #a78bfa, #7c3aed);
+    box-shadow: 0 10px 20px -8px rgba(124, 58, 237, 0.4);
+}
+
+body.dark-mode .btn-postula-submit:hover {
+    box-shadow: 0 15px 25px -8px rgba(124, 58, 237, 0.5);
+    background: linear-gradient(135deg, #b388ff, #8b5cf6);
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN (Media Queries)
+   ============================================================ */
+@media (max-width: 992px) {
+    .postula-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 35px;
+    }
+}
+
+@media (max-width: 576px) {
+    .postula-section {
+        padding: 40px 0 60px;
+    }
+
+    .postula-wrapper {
+        padding: 25px 20px;
+        border-radius: 30px;
+    }
+
+    .form-postulacion {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+    .postula-info h4 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ============================================================
+   ADAPTACIÓN DE COLORES DEL MENÚ DE NAVEGACIÓN EN POSTULA.HTML
+   ============================================================ */
+header {
+    background: transparent !important;
+    position: relative;
+    z-index: 1000;
+    transition: background 0.4s ease;
+}
+
+/* Cuando el menú NO está fijo (.navbar-fixed), adaptamos los colores para legibilidad */
+header:not(.navbar-fixed) .titulo p {
+    background: linear-gradient(135deg, #0f172a, #f5c542);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+header:not(.navbar-fixed) .ul LI {
+    color: #0f172a;
+}
+
+header:not(.navbar-fixed) .ul LI.active {
+    border-bottom: none !important;
+}
+
+header:not(.navbar-fixed) .ul LI:hover {
+    color: #6b3fa0;
+}
+
+header:not(.navbar-fixed) .menu-toggle span {
+    background-color: #0f172a;
+}
+
+/* Adaptación del menú móvil desplegable (no fijo) en modo claro */
+@media (max-width: 780px) {
+    header:not(.navbar-fixed) .ul {
+        background: rgba(255, 255, 255, 0.98);
+        border: 1px solid rgba(107, 63, 160, 0.15);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    }
+    header:not(.navbar-fixed) .ul LI {
+        color: #0f172a;
+    }
+    header:not(.navbar-fixed) .ul LI:hover {
+        background: rgba(179, 136, 255, 0.1);
+        color: #6b3fa0;
+    }
+}
+
+/* MODO OSCURO - Menú no fijo */
+body.dark-mode header:not(.navbar-fixed) .titulo p {
+    background: linear-gradient(135deg, #ffffff, #f5c542);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+body.dark-mode header:not(.navbar-fixed) .ul LI {
+    color: #cbd5e1;
+}
+
+body.dark-mode header:not(.navbar-fixed) .ul LI.active {
+    border-bottom: none !important;
+}
+
+body.dark-mode header:not(.navbar-fixed) .ul LI:hover {
+    color: #f5c542;
+}
+
+body.dark-mode header:not(.navbar-fixed) .menu-toggle span {
+    background-color: #ffffff;
+}
+
+@media (max-width: 780px) {
+    body.dark-mode header:not(.navbar-fixed) .ul {
+        background: rgba(15, 23, 42, 0.98);
+        border: 1px solid rgba(179, 136, 255, 0.2);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    body.dark-mode header:not(.navbar-fixed) .ul LI {
+        color: #cbd5e1;
+    }
+    body.dark-mode header:not(.navbar-fixed) .ul LI:hover {
+        background: rgba(179, 136, 255, 0.15);
+        color: #f5c542;
+    }
+}
+
+/* Status alerts inside the form */
+.form-status {
+    margin-top: 20px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: none;
+    text-align: center;
+}
+
+.form-status.success {
+    background-color: rgba(37, 211, 102, 0.15);
+    color: #25D366;
+    border: 1px solid rgba(37, 211, 102, 0.25);
+}
+
+.form-status.error {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.form-status.info {
+    background-color: rgba(59, 130, 246, 0.15);
+    color: #3b82f6;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+}

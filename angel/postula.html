@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>Postulación | Trabaja con nosotros</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="stilos.css">
+    <link rel="stylesheet" href="estilot.css">
+</head>
+<body>
+
+<header style="background: none; padding: 20px 0 0 0; border-radius: 0;">
+    <div class="contenedor">
+        <div class="menu">
+            <div class="titulo" onclick="window.location.href='index.html'">
+                <p>
+                    <i class="fas fa-headset"></i> TELEOPERADORES <span class="gold-txt">DE ORO</span>
+                </p>
+            </div>
+            <button class="menu-toggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul class="ul">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#conocenos">Conócenos</a></li>      
+                    <li><a href="index.html#servicios">Servicios</a></li>      
+                    <li><a href="index.html#testimonios">Testimonios</a></li>
+                    <li><a href="index.html#productos">Productos</a></li>         
+                    <li><a href="index.html#faq">FAQ</a></li>
+                    <li><a href="index.html#contacto">Contáctanos</a></li> 
+                    <li class="blog-grupo"><a href="blog/indexB.html" class="blog-link">Blog</a><a href="blog/shorts.html" class="shorts-badge-label"><i class="fas fa-film"></i> Shorts</a></li>   
+                    <li class="cta-trabajo active"><a href="postula.html">Trabaja con Nosotros</a></li>
+                    <li class="menu-controls-row">
+                        <button id="theme-toggle" aria-label="Cambiar tema" class="theme-toggle-btn">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button id="layout-toggle" aria-label="Cambiar diseño de menú" class="layout-toggle-btn" title="Forzar menú hamburguesa">
+                            <i class="fas fa-toggle-off"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<section class="postula-section">
+    <div class="contenedor">
+        <h3>Trabaja con Nosotros</h3>
+        <div class="postula-wrapper">
+            <div class="postula-info">
+                <h4>¡Buscamos Talento Como Tú! <i class="fas fa-rocket"></i></h4>
+                <p>En <strong>KALU CALLCENTER</strong> creemos que nuestro equipo es el motor de nuestro éxito. Si tienes facilidad de palabra, te apasionan las ventas o la atención al cliente, y quieres crecer profesionalmente, ¡este es tu lugar!</p>
+                
+                <div class="postula-beneficios">
+                    <div class="beneficio-item">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <div>
+                            <h5>Excelente Esquema de Comisiones</h5>
+                            <p>Sueldo básico competitivo más comisiones ilimitadas y bonos de productividad.</p>
+                        </div>
+                    </div>
+                    <div class="beneficio-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <h5>Capacitación Constante</h5>
+                            <p>Te entrenamos desde el primer día en técnicas avanzadas de ventas y oratoria.</p>
+                        </div>
+                    </div>
+                    <div class="beneficio-item">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h5>Ambiente Multicultural</h5>
+                            <p>Un equipo multicultural, apasionado y dinámico donde te sentirás como en casa.</p>
+                        </div>
+                    </div>
+                    <div class="beneficio-item">
+                        <i class="fas fa-trophy"></i>
+                        <div>
+                            <h5>Línea de Carrera</h5>
+                            <p>Oportunidades reales de ascenso a puestos de supervisión y administración.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form class="form-postulacion" action="https://formspree.io/f/tu-formspree-id-aqui" method="POST">
+                <h4>Completa tu Postulación</h4>
+                <span class="subhead">Completa tus datos y nos pondremos en contacto contigo</span>
+
+                <div class="input-group">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" name="nombre" placeholder="Nombre completo" required />
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" name="email" placeholder="Correo electrónico" required />
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-phone-alt input-icon"></i>
+                    <input type="tel" name="telefono" placeholder="Teléfono / WhatsApp" required />
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-briefcase input-icon"></i>
+                    <select name="puesto" required>
+                        <option value="">Puesto al que postulas</option>
+                        <option value="ventas">Agente de Ventas (Ventas Españolas)</option>
+                        <option value="atencion">Asesor de Atención al Cliente</option>
+                        <option value="soporte">Soporte Técnico</option>
+                        <option value="supervisor">Supervisor de Campaña / Team Leader</option>
+                        <option value="backoffice">Agente de Back Office / Administrativo</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-history input-icon"></i>
+                    <select name="experiencia" required>
+                        <option value="">Experiencia en ventas</option>
+                        <option value="si">Sí, tengo experiencia</option>
+                        <option value="no">No tengo experiencia pero quiero aprender</option>
+                        <option value="basica">Básica (menos de 1 año)</option>
+                        <option value="avanzada">Avanzada (más de 2 años)</option>
+                    </select>
+                </div>
+
+                <div class="input-group textarea-group">
+                    <i class="fas fa-comment-alt input-icon"></i>
+                    <textarea name="mensaje" rows="3" placeholder="Cuéntanos por qué te gustaría trabajar con nosotros..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-postula-submit">
+                    Enviar mi Postulación <i class="fas fa-paper-plane"></i>
+                </button>
+                <div class="form-status" id="formStatusPostula"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 KALU CALLCENTER - Ventas Españolas | Calidad y compromiso en cada interacción</p>
+    <p style="margin-top: 10px; font-size: 0.8rem;"> 
+        <i class="fas fa-globe"></i> Especialistas en el mercado hispanohablante | 
+        <a href="blog/admin.html" style="color: inherit; opacity: 0.6; text-decoration: none; margin-left: 5px;"><i class="fas fa-lock"></i> Acceso Admin</a>
+    </p>
+</footer>
+
+<div class="redes-flotantes">
+    <a href="https://wa.me/51917539983" target="_blank" class="rs-wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://facebook.com" target="_blank" class="rs-fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank" class="rs-ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://tiktok.com" target="_blank" class="rs-tk" title="TikTok"><i class="fab fa-tiktok"></i></a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    // Toggle para el menú móvil
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuList = document.querySelector('.ul');
+    
+    if (menuToggle && menuList) {
+        menuToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            menuToggle.classList.toggle('active');
+            menuList.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en cualquier enlace
+        menuList.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                menuToggle.classList.remove('active');
+                menuList.classList.remove('active');
+            });
+        });
+
+        // Cerrar menú al hacer click fuera
+        document.addEventListener('click', function(e) {
+            if (!menuList.contains(e.target) && !menuToggle.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                menuList.classList.remove('active');
+            }
+        });
+    }
+
+    // =============================================
+    // NAVBAR STICKY: fija el menú al hacer scroll
+    // =============================================
+    const navbar = document.querySelector('.menu');
+    const scrollThreshold = 60;
+
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > scrollThreshold) {
+            navbar.classList.add('navbar-fixed');
+        } else {
+            navbar.classList.remove('navbar-fixed');
+        }
+    });
+
+    // =============================================
+    // MODO OSCURO (Dark Mode Toggle)
+    // =============================================
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = themeToggleBtn.querySelector('i');
+    
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+        document.body.classList.add('dark-mode');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    } else {
+        document.body.classList.remove('dark-mode');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+    }
+    
+    themeToggleBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        document.body.classList.toggle('dark-mode');
+        
+        if (document.body.classList.contains('dark-mode')) {
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+
+    // =============================================
+    // ALTERNAR DISEÑO DE MENÚ (Forzar Hamburguesa)
+    // =============================================
+    const layoutToggleBtn = document.getElementById('layout-toggle');
+    const menuContainer = document.querySelector('.menu');
+    const layoutIcon = layoutToggleBtn?.querySelector('i');
+    
+    // Cargar preferencia inicial de diseño
+    const savedLayout = localStorage.getItem('forced-menu-layout');
+    if (savedLayout === 'hamburger') {
+        menuContainer.classList.add('force-hamburger');
+        if (layoutIcon) {
+            layoutIcon.className = 'fas fa-toggle-on';
+            layoutIcon.style.color = '#f5c542';
+        }
+    }
+    
+    if (layoutToggleBtn) {
+        layoutToggleBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            menuContainer.classList.toggle('force-hamburger');
+            
+            if (menuContainer.classList.contains('force-hamburger')) {
+                if (layoutIcon) {
+                    layoutIcon.className = 'fas fa-toggle-on';
+                    layoutIcon.style.color = '#f5c542';
+                }
+                localStorage.setItem('forced-menu-layout', 'hamburger');
+            } else {
+                if (layoutIcon) {
+                    layoutIcon.className = 'fas fa-toggle-off';
+                    layoutIcon.style.color = '';
+                }
+                localStorage.setItem('forced-menu-layout', 'standard');
+                
+                // Si expandimos el menú, nos aseguramos de quitar el estado activo del menú móvil
+                if (menuToggle && menuList) {
+                    menuToggle.classList.remove('active');
+                    menuList.classList.remove('active');
+                }
+            }
+        });
+    }
+
+    // =============================================
+    // ENVÍO DE FORMULARIO DE POSTULACIÓN CON FETCH (AJAX)
+    // =============================================
+    const formPostula = document.querySelector('.form-postulacion');
+    const formStatusPostula = document.getElementById('formStatusPostula');
+
+    if (formPostula) {
+        formPostula.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btnSubmit = formPostula.querySelector('.btn-postula-submit');
+            const originalBtnText = btnSubmit.innerHTML;
+            
+            // Mostrar estado cargando
+            btnSubmit.innerHTML = 'Enviando... <i class="fas fa-spinner fa-spin"></i>';
+            btnSubmit.disabled = true;
+            formStatusPostula.className = 'form-status info';
+            formStatusPostula.innerHTML = 'Enviando tu postulación...';
+            formStatusPostula.style.display = 'block';
+
+            const formData = new FormData(formPostula);
+            
+            try {
+                const response = await fetch(formPostula.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    formStatusPostula.className = 'form-status success';
+                    formStatusPostula.innerHTML = '¡Postulación enviada con éxito! Nos comunicaremos contigo pronto.';
+                    formPostula.reset();
+                } else {
+                    const data = await response.json();
+                    if (data && data.errors) {
+                        formStatusPostula.innerHTML = data.errors.map(error => error.message).join(", ");
+                    } else {
+                        formStatusPostula.innerHTML = 'Hubo un error al enviar tu postulación. Inténtalo de nuevo.';
+                    }
+                    formStatusPostula.className = 'form-status error';
+                }
+            } catch (error) {
+                formStatusPostula.className = 'form-status error';
+                formStatusPostula.innerHTML = 'Error de conexión. Revisa tu internet e inténtalo de nuevo.';
+            } finally {
+                btnSubmit.innerHTML = originalBtnText;
+                btnSubmit.disabled = false;
+            }
+        });
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>KALU | Ventas Españolas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-------------------------------------------------
+        Owl Carousel (carrusel)
+      ------------------------------------------------->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    <link rel="stylesheet" href="stilos.css">
+</head>
+<body>
+
+<header>
+    <div class="contenedor">
+        <div class="menu">
+            <div class="titulo">
+                <p>
+                    <i class="fas fa-headset"></i> TELEOPERADORES <span class="gold-txt">DE ORO</span>
+                </p>
+            </div>
+            <button class="menu-toggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul class="ul">
+                    <li><a href="#conocenos">Conócenos</a></li>      
+                    <li><a href="#servicios">Servicios</a></li>      
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#productos">Productos</a></li>         
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contacto">Contáctanos</a></li> 
+                    <li class="blog-grupo"><a href="blog/indexB.html" class="blog-link">Blog</a><a href="blog/shorts.html" class="shorts-badge-label"><i class="fas fa-film"></i> Shorts</a></li>   
+                    <li class="cta-trabajo"><a href="postula.html">Trabaja con Nosotros</a></li>
+                    <li class="menu-controls-row">
+                        <button id="theme-toggle" aria-label="Cambiar tema" class="theme-toggle-btn">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button id="layout-toggle" aria-label="Cambiar diseño de menú" class="layout-toggle-btn" title="Forzar menú hamburguesa">
+                            <i class="fas fa-toggle-off"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="titular">
+            <h1>KALU CALLCENTER</h1>
+            <h2>VENTAS ESPAÑOLAS</h2>
+            <a href="https://wa.me/51917539983" target="_blank" rel="noopener noreferrer">MAS INFO <i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+</header>
+
+<!-- ==============================================
+     SECCIÓN CONÓCENOS
+     Muestra quiénes somos, qué hacemos y los años de experiencia.
+     ============================================== -->
+<section class="quienes-somos" id="conocenos">
+    <div class="contenedor">
+        <h3>Conócenos</h3>
+        <div class="contenedor-quienes">
+            <div class="quienes-somos-img-wrapper">
+                <img src="IMAGEN (conocenos)/imagen 1.jpeg" alt="Equipo Kalu Callcenter">
+                <div class="experiencia-badge">
+                    <span>5+</span>
+                    <small>Años de<br>Éxito</small>
+                </div>
+            </div>
+            <div class="texto-quienes">
+                <p>En <strong>KALU CALLCENTER</strong> somos especialistas en ventas y atención al cliente para el mercado hispanohablante. Brindamos soluciones integrales con un equipo multicultural y apasionado. Más de 5 años conectando marcas con clientes de habla española, ofreciendo calidad, empatía y resultados.</p>
+                <!-- Botón funcional que dirige al blog -->
+                <a href="blog/indexB.html">Descubre más <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==============================================
+     SECCIÓN SERVICIOS
+     ============================================== -->
+<section class="servicios-section" id="servicios">
+    <div class="contenedor">
+        <h3>Nuestros Servicios</h3>
+        <div class="servicios-grid">
+            <div class="servicio-card">
+                <i class="fas fa-headset"></i>
+                <h4>Atención al Cliente</h4>
+                <p>Soporte y atención bilingüe con enfoque 100% en satisfacción para tus clientes hispanos.</p>
+            </div>
+            <div class="servicio-card">
+                <i class="fas fa-chart-line"></i>
+                <h4>Ventas Consultivas</h4>
+                <p>Estrategias de venta efectivas para aumentar tu conversión en mercados de habla española.</p>
+            </div>
+            <div class="servicio-card">
+                <i class="fas fa-language"></i>
+                <h4>Ventas en Español</h4>
+                <p>Agentes capacitados para cerrar ventas en español con fluidez, calidez y profesionalismo.</p>
+            </div>
+            <div class="servicio-card">
+                <i class="fas fa-phone-alt"></i>
+                <h4>Call Center Omnicanal</h4>
+                <p>Integración de llamadas, WhatsApp, chat y redes sociales en una sola operación.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==============================================
+     CARRUSEL DE IMÁGENES
+     Muestra un carrusel interactivo con fotos de la oficina.
+     Utiliza la librería Owl Carousel inicializada por JavaScript al final del documento.
+     ============================================== -->
+<section class="carrusel-section">
+    <div class="contenedor">
+        <h3>Nuestro Equipo y Ambiente</h3>
+        <div class="owl-carousel owl-theme" id="miCarrusel">
+            <div class="item"><img src="IMAGENES CARRUCEL/IMAGEN 1.png" alt="oficina moderna call center"></div>
+            <div class="item"><img src="IMAGENES CARRUCEL/IMAGEN 2.png" alt="agentes trabajando"></div>
+            <div class="item"><img src="IMAGENES CARRUCEL/IMAGEN 3.png" alt="reunión de equipo"></div>
+            <div class="item"><img src="IMAGENES CARRUCEL/imagen 4.png" alt="capacitación ventas"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ==============================================
+     SECCIÓN TESTIMONIOS
+     ============================================== -->
+<section class="testimonios-section" id="testimonios">
+    <div class="contenedor">
+        <h3>Lo que dicen de nosotros</h3>
+        <div class="testimonios-grid">
+            <div class="testimonio-card">
+                <div class="testimonio-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonio-texto">"Gracias a KALU aumentamos nuestra conversión en España en un 40%. La empatía y profesionalismo de sus agentes telefónicos es excepcional."</p>
+                <div class="testimonio-autor">
+                    <div class="autor-info">
+                        <h5>Alejandro R.</h5>
+                        <small>Director de Ventas - Iberia Telecom</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonio-card">
+                <div class="testimonio-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonio-texto">"Empecé a trabajar aquí sin experiencia previa. El entrenamiento constante y el excelente esquema de comisiones cambiaron mi vida."</p>
+                <div class="testimonio-autor">
+                    <div class="autor-info">
+                        <h5>Sofia M.</h5>
+                        <small>Teleoperadora Elite - KALU Team</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonio-card">
+                <div class="testimonio-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonio-texto">"Una operación omnicanal impecable. Su capacidad para integrar WhatsApp y llamadas nos ha permitido dar un soporte A1 al cliente español."</p>
+                <div class="testimonio-autor">
+                    <div class="autor-info">
+                        <h5>Carlos G.</h5>
+                        <small>Socio Fundador - Energy Solutions ES</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ==============================================
+     SECCIÓN PRODUCTOS
+     Muestra las herramientas y plataformas destacadas 
+     que utiliza el call center para su gestión.
+     ============================================== -->
+<section id="productos">
+    <div class="contenedor">
+        <h3>Nuestros Productos</h3>
+        <div class="productos-grid">
+            <div class="producto-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <h4>Plataforma CRM</h4>
+                <p>Gestión inteligente de clientes y seguimiento de ventas.</p>
+            </div>
+            <div class="producto-item">
+                <i class="fas fa-chart-pie"></i>
+                <h4>Dashboard Analytics</h4>
+                <p>Reportes en tiempo real sobre métricas de call center.</p>
+            </div>
+            <div class="producto-item">
+                <i class="fas fa-globe"></i>
+                <h4>Ayuda remota</h4>
+                <p>Asistencia desde las primeras interacciones.</p>
+            </div>
+            <div class="producto-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Seguridad y Calidad</h4>
+                <p>Monitoreo de llamadas y auditoría de calidad.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==============================================
+     SECCIÓN PREGUNTAS FRECUENTES (FAQ)
+     ============================================== -->
+<section class="faq-section" id="faq">
+    <div class="contenedor">
+        <h3>Preguntas Frecuentes</h3>
+        <div class="faq-accordion">
+            <details class="faq-item" open>
+                <summary class="faq-question">¿Qué tipo de campañas de ventas manejan? <i class="fas fa-chevron-down"></i></summary>
+                <div class="faq-answer">
+                    <p>Nos especializamos en campañas de ventas salientes (outbound) y atención comercial orientadas principalmente al mercado español. Cubrimos sectores clave como telecomunicaciones, energía, seguros y servicios financieros.</p>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-question">¿Cuáles son los requisitos para trabajar con ustedes? <i class="fas fa-chevron-down"></i></summary>
+                <div class="faq-answer">
+                    <p>Buscamos personas con facilidad de palabra, dinamismo y entusiasmo. No es indispensable contar con experiencia previa, ya que te brindamos capacitación pagada y entrenamiento continuo en técnicas de ventas de primer nivel.</p>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-question">¿Tienen modalidad de trabajo remoto o presencial? <i class="fas fa-chevron-down"></i></summary>
+                <div class="faq-answer">
+                    <p>Manejamos modalidad presencial en nuestras oficinas de Trujillo para garantizar un óptimo proceso de inducción y soporte. Dependiendo de los resultados y la campaña, se pueden habilitar opciones de trabajo remoto o híbrido.</p>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary class="faq-question">¿Cuáles son los horarios de trabajo para las ventas españolas? <i class="fas fa-chevron-down"></i></summary>
+                <div class="faq-answer">
+                    <p>Al estar enfocados en el mercado de España, los horarios se adaptan a su zona horaria comercial. Esto te permite trabajar en jornadas matutinas (usualmente de madrugada o mañanas en hora local de Perú) y tener las tardes libres.</p>
+                </div>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- ==============================================
+     SECCIÓN DE UBICACIÓN
+     Mapa interactivo para que los visitantes puedan abrir la ubicación fácilmente.
+     ============================================== -->
+<section class="ubicacion-section" id="ubicacion">
+    <div class="contenedor">
+        <div class="ubicacion-card">
+            <div class="ubicacion-info">
+                <h3>Nuestra ubicación</h3>
+                <p>Estamos ubicados en trujillo, Perú, y queremos que llegar sea muy sencillo. Aquí puedes ver nuestra zona en el mapa y abrir la ruta directamente en Google Maps.</p>
+                <div class="ubicacion-detalles">
+                    <p><i class="fas fa-map-marker-alt"></i> <span id="ubicacion-texto">Trujillo, Perú</span></p>
+                    <p><i class="fas fa-clock"></i> <span id="ubicacion-horario">Atención de lunes a viernes</span></p>
+                    <a id="btn-mapa" href="https://www.google.com/maps?q=Trujillo%2C+Per%C3%BA" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+                        <i class="fas fa-location-arrow"></i> Abrir en Google Maps
+                    </a>
+                </div>
+            </div>
+            <div class="mapa-contenedor">
+               <iframe src="https://www.google.com/maps/embed?pb=!4v1782414027986!6m8!1m7!1sgigziAytE2Cl-xC_iUc1jA!2m2!1d-8.119055648296055!2d-79.03793984478231!3f224.111135584738!4f0.9495814804666622!5f1.5168043290237736" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+    </div>
+</section>
+
+ 
+<!-- ==============================================
+     SECCIÓN DE CONTACTO
+     Información directa de correo, teléfono y botón a WhatsApp.
+     ============================================== -->
+<section id="contacto">
+    <div class="contenedor">
+        <div class="contacto-section">
+            <div class="contacto-flex">
+                <div class="contacto-texto">
+                    <h3>Contáctanos</h3>
+                    <p><i class="fas fa-envelope"></i> ramirezmoreangelsalvador7@gmail.com</p>
+                    <p><i class="fas fa-phone-alt"></i> +51 917 539 983</p>
+                    <p><i class="fab fa-whatsapp"></i> Escríbenos por WhatsApp para atención inmediata</p>
+                    <a href="https://wa.me/51917539983" target="_blank" class="btn-wa" style="margin-top: 15px;"><i class="fab fa-whatsapp fa-lg"></i> Chatear ahora</a>
+                </div>
+                
+                <form class="form-contacto-home" id="formContactoHome" action="https://formspree.io/f/ramirezmoreangelsalvador7@gmail.com" method="POST">
+                    <h4>Escríbenos</h4>
+                    <div class="input-group-home">
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="nombre" placeholder="Nombre completo" required />
+                    </div>
+                    <div class="input-group-home">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" name="email" placeholder="Correo electrónico" required />
+                    </div>
+                    <div class="input-group-home">
+                        <i class="fas fa-comment-alt"></i>
+                        <textarea name="mensaje" rows="3" placeholder="¿En qué te podemos ayudar?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit-home">
+                        Enviar Mensaje <i class="fas fa-paper-plane"></i>
+                    </button>
+                    <div class="form-status" id="formStatusHome"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 KALU CALLCENTER - Ventas Españolas | Calidad y compromiso en cada interacción</p>
+    <p style="margin-top: 10px; font-size: 0.8rem;"> 
+        <i class="fas fa-globe"></i> Especialistas en el mercado hispanohablante | 
+        <a href="blog/admin.html" style="color: inherit; opacity: 0.6; text-decoration: none; margin-left: 5px;"><i class="fas fa-lock"></i> Acceso Admin</a>
+    </p>
+</footer>
+
+<!-- Scripts: jQuery y Owl Carousel -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script>
+    $(document).ready(function(){
+        $("#miCarrusel").owlCarousel({
+            items: 3,
+            loop: true,
+            margin: 20,
+            autoplay: true,
+            autoplayTimeout: 2800,
+            autoplayHoverPause: true,
+            smartSpeed: 700,
+            responsive: {
+                0: {
+                    items: 1,
+                    margin: 15
+                },
+                640: {
+                    items: 2,
+                    margin: 18
+                },
+                1024: {
+                    items: 3,
+                    margin: 25
+                }
+            },
+            dots: true,
+            nav: false
+        });
+    });
+    // Toggle para el menú móvil
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuList = document.querySelector('.ul');
+    
+    if (menuToggle && menuList) {
+        menuToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            menuToggle.classList.toggle('active');
+            menuList.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer click fuera
+        document.addEventListener('click', function(e) {
+            if (!menuList.contains(e.target) && !menuToggle.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                menuList.classList.remove('active');
+            }
+        });
+    }
+
+    // Cerrar menú móvil al hacer click en las opciones de navegación (excluyendo controles de tema y diseño)
+    document.querySelectorAll('.ul li:not(.menu-controls-row):not(.theme-toggle-li):not(.layout-toggle-li)').forEach(item => {
+        item.addEventListener('click', function() {
+            if (menuToggle && menuList) {
+                menuToggle.classList.remove('active');
+                menuList.classList.remove('active');
+            }
+        });
+    });
+
+    // =============================================
+    // NAVBAR STICKY: fija el menú al hacer scroll
+    // =============================================
+    const navbar = document.querySelector('.menu');
+    const scrollThreshold = 60; // píxeles antes de activar el sticky
+
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > scrollThreshold) {
+            navbar.classList.add('navbar-fixed');
+        } else {
+            navbar.classList.remove('navbar-fixed');
+        }
+    });
+
+    // =============================================
+    // SCROLL SPY & CLICK HIGHLIGHT FOR MENU
+    // =============================================
+    const menuLinks = document.querySelectorAll('.ul li a[href^="#"]');
+    const sections = Array.from(menuLinks).map(link => {
+        const id = link.getAttribute('href');
+        return document.querySelector(id);
+    }).filter(sec => sec !== null);
+
+    function scrollSpy() {
+        const scrollPos = window.scrollY || document.documentElement.scrollTop;
+        const offset = 160; // Offset para activarlo antes de llegar a la sección
+        let activeId = null;
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+
+            if (scrollPos >= sectionTop - offset && scrollPos < sectionTop + sectionHeight - offset) {
+                activeId = '#' + section.getAttribute('id');
+            }
+        });
+
+        // Caso especial: al llegar al final del scroll, marcar el último (Contacto)
+        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+            activeId = '#contacto';
+        }
+
+        menuLinks.forEach(link => {
+            const parent = link.parentElement;
+            if (link.getAttribute('href') === activeId) {
+                parent.classList.add('active');
+            } else {
+                parent.classList.remove('active');
+            }
+        });
+    }
+
+    menuLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            menuLinks.forEach(l => l.parentElement.classList.remove('active'));
+            link.parentElement.classList.add('active');
+        });
+    });
+
+    window.addEventListener('scroll', scrollSpy);
+    window.addEventListener('load', scrollSpy);
+
+
+    // =============================================
+    // MODO OSCURO (Dark Mode Toggle)
+    // =============================================
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = themeToggleBtn.querySelector('i');
+    
+    // Validar el tema inicial cargado
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+        document.body.classList.add('dark-mode');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    } else {
+        document.body.classList.remove('dark-mode');
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+    }
+    
+    themeToggleBtn.addEventListener('click', function(e) {
+        e.stopPropagation(); // Evitar que cierre el menú u otros eventos
+        document.body.classList.toggle('dark-mode');
+        
+        if (document.body.classList.contains('dark-mode')) {
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+
+    // =============================================
+    // ALTERNAR DISEÑO DE MENÚ (Forzar Hamburguesa)
+    // =============================================
+    const layoutToggleBtn = document.getElementById('layout-toggle');
+    const menuContainer = document.querySelector('.menu');
+    const layoutIcon = layoutToggleBtn?.querySelector('i');
+    
+    // Cargar preferencia inicial de diseño
+    const savedLayout = localStorage.getItem('forced-menu-layout');
+    if (savedLayout === 'hamburger') {
+        menuContainer.classList.add('force-hamburger');
+        if (layoutIcon) {
+            layoutIcon.className = 'fas fa-toggle-on';
+            layoutIcon.style.color = '#f5c542';
+        }
+    }
+    
+    if (layoutToggleBtn) {
+        layoutToggleBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            menuContainer.classList.toggle('force-hamburger');
+            
+            if (menuContainer.classList.contains('force-hamburger')) {
+                if (layoutIcon) {
+                    layoutIcon.className = 'fas fa-toggle-on';
+                    layoutIcon.style.color = '#f5c542';
+                }
+                localStorage.setItem('forced-menu-layout', 'hamburger');
+            } else {
+                if (layoutIcon) {
+                    layoutIcon.className = 'fas fa-toggle-off';
+                    layoutIcon.style.color = '';
+                }
+                localStorage.setItem('forced-menu-layout', 'standard');
+                
+                // Si expandimos el menú, nos aseguramos de quitar el estado activo del menú móvil
+                if (menuToggle && menuList) {
+                    menuToggle.classList.remove('active');
+                    menuList.classList.remove('active');
+                }
+            }
+        });
+    }
+
+
+    // =============================================
+    // ENVÍO DE FORMULARIO DE CONTACTO CON FETCH (AJAX)
+    // =============================================
+    const formContacto = document.getElementById('formContactoHome');
+    const formStatus = document.getElementById('formStatusHome');
+
+    if (formContacto) {
+        formContacto.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btnSubmit = formContacto.querySelector('.btn-submit-home');
+            const originalBtnText = btnSubmit.innerHTML;
+            
+            // Mostrar estado cargando
+            btnSubmit.innerHTML = 'Enviando... <i class="fas fa-spinner fa-spin"></i>';
+            btnSubmit.disabled = true;
+            formStatus.className = 'form-status info';
+            formStatus.innerHTML = 'Enviando tu mensaje...';
+            formStatus.style.display = 'block';
+
+            const formData = new FormData(formContacto);
+            
+            try {
+                const response = await fetch(formContacto.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    formStatus.className = 'form-status success';
+                    formStatus.innerHTML = '¡Mensaje enviado con éxito! Nos contactaremos pronto.';
+                    formContacto.reset();
+                } else {
+                    const data = await response.json();
+                    if (data && data.errors) {
+                        formStatus.innerHTML = data.errors.map(error => error.message).join(", ");
+                    } else {
+                        formStatus.innerHTML = 'Hubo un error al enviar tu mensaje. Inténtalo de nuevo.';
+                    }
+                    formStatus.className = 'form-status error';
+                }
+            } catch (error) {
+                formStatus.className = 'form-status error';
+                formStatus.innerHTML = 'Error de conexión. Revisa tu internet e inténtalo de nuevo.';
+            } finally {
+                btnSubmit.innerHTML = originalBtnText;
+                btnSubmit.disabled = false;
+            }
+        });
+    }
+</script>
+<!-- ==============================================
+     BOTONES FLOTANTES DE REDES SOCIALES
+     ============================================== -->
+<div class="redes-flotantes">
+    <a href="https://wa.me/51917539983" target="_blank" class="rs-wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://web.facebook.com/profile.php?id=61578052120407" target="_blank" class="rs-fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://instagram.com" target="_blank" class="rs-ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@kalu.center" target="_blank" class="rs-tk" title="TikTok"><i class="fab fa-tiktok"></i></a>
+</div>
+
+</body>
+</html>
